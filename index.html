@@ -654,7 +654,62 @@
 
   let state = loadState();
   let currentDate = todayStr();
-  const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} };
+  const save = () => {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    if (cloudUser && cloudReady && !authTransition) {
+      clearTimeout(cloudSaveTimer);
+      cloudSaveTimer = setTimeout(saveStateToCloud, 700);
+    }
+  };
+
+  async function saveStateToCloud() {
+    if (!cloudUser || !cloudReady) return;
+    const cloudState = { ...state, apiKey: '' };
+    const { error } = await supabase.from('user_data').upsert({
+      user_id: cloudUser.id,
+      data: cloudState,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id' });
+    if (error) console.error('Ошибка сохранения в облако:', error.message);
+  }
+
+  async function loadStateFromCloud(user) {
+    cloudReady = false;
+    cloudUser = user;
+    const { data, error } = await supabase.from('user_data').select('data').eq('user_id', user.id).maybeSingle();
+    if (error) throw error;
+    const localApiKey = state.apiKey || '';
+    if (data && data.data && typeof data.data === 'object') {
+      state = deepMerge(JSON.parse(JSON.stringify(defaultState)), { ...data.data, apiKey: localApiKey });
+    } else {
+      state.user = { loggedIn: true, provider: user.app_metadata?.provider || 'email', email: user.email || '', name: user.user_metadata?.name || state.profile.name || 'Атлет' };
+      await saveStateToCloud();
+    }
+    state.user = { loggedIn: true, provider: user.app_metadata?.provider || 'email', email: user.email || '', name: state.profile.name || user.user_metadata?.name || 'Атлет' };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    cloudReady = true;
+    if (!data || !data.data) await saveStateToCloud();
+    refreshAll(); renderGoalsTab(); renderStats();
+  }
+
+  async function initializeCloudAuth() {
+    const { data: { session }, error } = await supabase.auth.getSession();
+    if (error) console.error(error);
+    if (session?.user) {
+      try { await loadStateFromCloud(session.user); hideAuthModal(); }
+      catch (e) { console.error(e); alert('Не удалось загрузить данные из облака: ' + e.message); showAuthModal(); }
+    } else {
+      cloudUser = null; cloudReady = false;
+      showAuthModal();
+    }
+    supabase.auth.onAuthStateChange(async (event, sessionNow) => {
+      if (authTransition) return;
+      if (sessionNow?.user && event === 'SIGNED_IN') {
+        try { await loadStateFromCloud(sessionNow.user); hideAuthModal(); }
+        catch (e) { console.error(e); alert('Ошибка загрузки аккаунта: ' + e.message); }
+      }
+    });
+  }
 
   function getDay(date = currentDate) {
     if (!state.days[date]) state.days[date] = { weight: null, meals: [] };
@@ -722,7 +777,7 @@
     $('profileHeight').value = p.height || 180;
     $('profileWeight').value = getCurrentWeight();
     $('profileActivity').value = String(p.activity || 1.375);
-    $('googleLinkBtn').textContent = state.googleLinked ? '✅ Google привязан' : 'Привязать Google (демо)';
+    $('googleLinkBtn').textContent = state.googleLinked ? '✅ Google привязан' : 'Google: вход через окно авторизации';
 
     const u = state.user;
     $('profileAccountBadge').textContent = u.loggedIn
@@ -1333,34 +1388,52 @@
       $('authPanelLogin').classList.remove('hidden'); $('authPanelReg').classList.add('hidden');
     });
 
-    $('regSubmitBtn').addEventListener('click', () => {
+    $('regSubmitBtn').addEventListener('click', async () => {
       const name = $('regName').value.trim() || 'Атлет';
-      const email = $('regEmail').value.trim() || 'user@local';
+      const email = $('regEmail').value.trim();
+      const password = $('regPassword').value;
       const h = Math.max(100, num($('regHeight').value) || 180);
       const w = Math.max(30, num($('regWeight').value) || 85);
       const t = Math.max(30, num($('regTargetWeight').value) || 80);
-      state.user = { loggedIn: true, provider: 'email', email, name };
-      state.profile.name = name;
-      state.profile.height = h;
-      state.profile.weight = w;
-      state.goals.targetWeight = t;
-      getDay(currentDate).weight = w;
-      save(); hideAuthModal(); refreshAll(); renderGoalsTab(); renderStats();
+      if (!email || !password) return alert('Укажи email и пароль.');
+      if (password.length < 6) return alert('Пароль должен содержать не менее 6 символов.');
+      $('regSubmitBtn').disabled = true; $('regSubmitBtn').textContent = 'Создаём аккаунт...';
+      try {
+        const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { name } } });
+        if (error) throw error;
+        state.profile.name = name; state.profile.height = h; state.profile.weight = w;
+        state.goals.targetWeight = t; getDay(currentDate).weight = w;
+        if (data.session && data.user) {
+          await loadStateFromCloud(data.user);
+          await saveStateToCloud(); hideAuthModal();
+        } else {
+          alert('Аккаунт создан. Проверь почту и подтверди email, затем войди через вкладку «Вход».');
+          $('authTabLogin').click(); $('loginEmail').value = email;
+        }
+      } catch (e) { alert('Не удалось зарегистрироваться: ' + e.message); }
+      finally { $('regSubmitBtn').disabled = false; $('regSubmitBtn').textContent = 'Создать аккаунт'; }
     });
 
-    $('loginSubmitBtn').addEventListener('click', () => {
-      const email = $('loginEmail').value.trim() || 'user@local';
-      state.user = { loggedIn: true, provider: 'email', email, name: state.profile.name || 'Атлет' };
-      save(); hideAuthModal(); refreshAll();
+    $('loginSubmitBtn').addEventListener('click', async () => {
+      const email = $('loginEmail').value.trim();
+      const password = $('loginPassword').value;
+      if (!email || !password) return alert('Укажи email и пароль.');
+      $('loginSubmitBtn').disabled = true; $('loginSubmitBtn').textContent = 'Входим...';
+      try {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        if (data.user) await loadStateFromCloud(data.user);
+        hideAuthModal();
+      } catch (e) { alert('Не удалось войти: ' + e.message); }
+      finally { $('loginSubmitBtn').disabled = false; $('loginSubmitBtn').textContent = 'Войти'; }
     });
 
-    $('googleAuthBtn').addEventListener('click', () => {
-      state.user = { loggedIn: true, provider: 'google', email: 'google.user@gmail.com', name: state.profile.name || 'Атлет' };
-      state.googleLinked = true;
-      save(); hideAuthModal(); refreshAll();
+    $('googleAuthBtn').addEventListener('click', async () => {
+      const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } });
+      if (error) alert('Ошибка входа через Google: ' + error.message);
     });
-
     $('authGuestBtn').addEventListener('click', () => {
+      cloudUser = null; cloudReady = false;
       state.user = { loggedIn: true, provider: 'guest', email: '', name: state.profile.name || 'Атлет' };
       save(); hideAuthModal(); refreshAll();
     });
@@ -1482,7 +1555,7 @@
       save(); renderProfileUI();
     });
     $('resetLogoBtn').addEventListener('click', () => { state.profile.logo = ''; save(); renderProfileUI(); });
-    $('googleLinkBtn').addEventListener('click', () => { state.googleLinked = !state.googleLinked; save(); renderProfileUI(); });
+    $('googleLinkBtn').addEventListener('click', async () => { const { error } = await supabase.auth.linkIdentity({ provider: 'google', options: { redirectTo: window.location.origin } }); if (error) alert('Не удалось привязать Google: ' + error.message); });
     $('saveProfileBtn').addEventListener('click', () => {
       state.profile.name = $('profileNameInput').value.trim() || 'Атлет';
       state.profile.bio = $('profileBioInput').value.trim();
@@ -1516,9 +1589,13 @@
       e.target.value = '';
     });
 
-    $('logoutBtn').addEventListener('click', () => {
+    $('logoutBtn').addEventListener('click', async () => {
+      try { await saveStateToCloud(); await supabase.auth.signOut(); }
+      catch (e) { alert('Ошибка выхода: ' + e.message); return; }
+      cloudUser = null; cloudReady = false;
       state.user = { loggedIn: false, provider: '', email: '', name: '' };
-      save(); $('profileModal').classList.add('hidden'); showAuthModal();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      $('profileModal').classList.add('hidden'); showAuthModal();
     });
 
     $('resetBtn').addEventListener('click', () => {
@@ -1541,6 +1618,7 @@
   renderStats();
   tryAutoLogo();
   if (!state.user.loggedIn) showAuthModal();
+  initializeCloudAuth();
 </script>
 </body>
 </html>
