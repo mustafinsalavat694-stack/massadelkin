@@ -1,0 +1,2324 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#061426" />
+  <title>Массаделкин — КБЖУ, вес и цели</title>
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Массаделкин","short_name":"Массаделкин","start_url":".","display":"standalone","background_color":"#061426","theme_color":"#061426"}' />
+  <style>
+    :root{--line:rgba(148,180,220,.22);--text:#e6eefb;--muted:#93b0d1;--sky:#38bdf8;--red:#ef4444;--yellow:#facc15;--green:#22c55e;--gray:#8fa3bd;--gold:#facc15;}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+    html,body{margin:0;padding:0;min-height:100%;background:radial-gradient(circle at 50% 0%,#12315c 0%,#07172e 48%,#040f1e 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;font-size:16px;}
+    header.app-header{position:sticky;top:0;z-index:50;background:rgba(6,20,38,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);}
+    .header-inner{max-width:1480px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;}
+    .brand-btn{display:flex;align-items:center;gap:14px;background:transparent;border:none;color:inherit;cursor:pointer;padding:0;text-align:left;}
+    .logo-box{min-width:196px;height:62px;border-radius:16px;background:linear-gradient(145deg,rgba(12,36,70,.96),rgba(5,18,36,.96));border:1.5px solid rgba(125,211,252,.48);box-shadow:0 0 24px rgba(56,189,248,.24);display:flex;align-items:center;justify-content:center;padding:4px 10px;overflow:hidden;flex-shrink:0;}
+    .logo-box svg{width:100%;height:100%;display:block;}
+    .logo-box img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 0 10px rgba(125,211,252,.85)) brightness(1.15);}
+    nav.main-nav{display:flex;align-items:center;gap:8px;background:rgba(15,38,70,.65);padding:6px;border-radius:18px;border:1px solid var(--line);}
+    .nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 20px;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;min-width:104px;font-family:inherit;}
+    .nav-btn svg{width:22px;height:22px;}
+    .nav-btn.active{color:#fff;background:linear-gradient(180deg,rgba(56,189,248,.34),rgba(14,116,144,.22));border-color:rgba(56,189,248,.6);}
+    .right-tools{display:flex;align-items:center;gap:10px;}
+    .guide-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(125,211,252,.55);background:rgba(56,189,248,.14);color:#bae6fd;font-weight:900;font-size:18px;cursor:pointer;}
+    .avatar-btn{width:52px;height:52px;border-radius:50%;border:2px solid rgba(125,211,252,.65);background:#102a4e;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+    .avatar-btn img{width:100%;height:100%;object-fit:cover;}
+    .avatar-fallback{font-size:20px;font-weight:800;color:#bae6fd;}
+    main.app-main{max-width:1480px;margin:0 auto;padding:24px 24px 90px;}
+    .glass{background:linear-gradient(180deg,rgba(18,43,77,.92),rgba(10,28,53,.96));border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 36px rgba(0,0,0,.32);padding:22px;}
+    .light-card{background:#f8fafc;color:#0f172a;border-radius:22px;padding:24px;box-shadow:0 14px 36px rgba(0,0,0,.3);}
+    h2.section-title{margin:0;font-size:23px;font-weight:800;color:#f1f5f9;}
+    p.subtitle{margin:4px 0 0;font-size:14px;color:var(--muted);}
+    .grid-home{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start;}
+    .stack{display:flex;flex-direction:column;gap:22px;}
+    input,select,textarea{background:rgba(6,20,38,.85);border:1px solid rgba(148,180,220,.28);color:#f1f5f9;border-radius:12px;padding:10px 13px;font-size:15px;outline:none;width:100%;font-family:inherit;}
+    input:focus,select:focus,textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(56,189,248,.18);}
+    input.locked-field{border-color:var(--gold);box-shadow:0 0 0 2px rgba(250,204,21,.22);background:rgba(250,204,21,.08);}
+    label.field-label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px;font-weight:600;}
+    .field-head-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+    .field-head-row label.field-label{margin-bottom:0;}
+    .lock-btn{background:rgba(148,180,220,.12);border:1px solid rgba(148,180,220,.28);color:var(--muted);border-radius:8px;padding:2px 7px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;}
+    .lock-btn.is-locked{background:rgba(250,204,21,.22);border-color:var(--gold);color:#fef08a;}
+    .btn-primary{background:linear-gradient(180deg,#38bdf8,#0284c7);color:#031322;font-weight:800;border:none;border-radius:12px;padding:10px 16px;font-size:14px;cursor:pointer;font-family:inherit;}
+    .btn-soft{background:rgba(56,189,248,.16);color:#bae6fd;border:1px solid rgba(56,189,248,.35);border-radius:12px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
+    .btn-danger{background:rgba(244,63,94,.2);color:#fda4af;border:1px solid rgba(244,63,94,.38);border-radius:12px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
+    .donut-wrap{position:relative;width:280px;height:280px;margin:0 auto;transition:transform .38s cubic-bezier(.2,.8,.2,1);}
+    .donut-wrap.over{transform:scale(1.045);filter:drop-shadow(0 0 18px rgba(248,113,113,.4));}
+    .donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:38px;}
+    .donut-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700;}
+    .donut-value{font-size:38px;font-weight:900;color:#fff;line-height:1.1;margin-top:4px;}
+    .donut-unit{font-size:14px;color:#7dd3fc;font-weight:700;}
+    .over-badge{margin-top:6px;font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(244,63,94,.28);color:#fecdd3;border:1px solid rgba(244,63,94,.5);font-weight:700;}
+    .macro-bars-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end;margin-top:12px;}
+    .macro-col{display:flex;flex-direction:column;align-items:center;}
+    .macro-title{font-size:14px;font-weight:800;margin-bottom:8px;}
+    .macro-track{width:70px;height:200px;background:rgba(143,163,189,.22);border-radius:16px;overflow:hidden;display:flex;align-items:flex-end;border:1px solid rgba(148,180,220,.25);}
+    .macro-fill{width:100%;min-height:3px;transition:height .45s cubic-bezier(.2,.8,.2,1);}
+    .macro-fill.over{box-shadow:0 0 18px rgba(248,113,113,.75);}
+    .macro-caption{margin-top:8px;font-size:13px;text-align:center;color:#cbd5e1;line-height:1.35;}
+    .meal-cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px;}
+    .meal-col{background:#f8fafc;color:#0f172a;border-radius:16px;padding:12px;min-height:200px;display:flex;flex-direction:column;}
+    .meal-col-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:7px;font-weight:800;font-size:14px;}
+    .meal-item{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 9px;margin-top:7px;font-size:12px;display:flex;justify-content:space-between;gap:6px;}
+    .del-meal-btn{background:transparent;border:none;color:#e11d48;font-weight:900;cursor:pointer;font-size:15px;}
+    .info-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px;}
+    .info-stat-box{background:#eef2f7;border:1px solid #dbe3ee;border-radius:14px;padding:13px;}
+    .info-stat-label{font-size:12px;font-weight:700;color:#64748b;}
+    .info-stat-val{font-size:22px;font-weight:900;color:#0f172a;margin-top:3px;}
+    .info-row{display:flex;justify-content:space-between;background:#eef2f7;border:1px solid #dbe3ee;border-radius:12px;padding:9px 13px;font-size:14px;margin-top:7px;}
+    .stats-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start;}
+    .stats-col{display:flex;flex-direction:column;gap:22px;}
+    .chart-box{position:relative;height:340px;background:rgba(6,20,38,.55);border:1px solid var(--line);border-radius:16px;padding:8px;margin-top:14px;}
+    .chart-box svg{width:100%;height:100%;display:block;}
+    .chart-tooltip{position:absolute;pointer-events:none;background:#0b2242;border:1px solid #38bdf8;color:#f8fafc;padding:5px 9px;border-radius:9px;font-size:12px;font-weight:700;display:none;z-index:10;white-space:nowrap;}
+    .weight-log-list{max-height:230px;overflow-y:auto;margin-top:12px;display:flex;flex-direction:column;gap:7px;}
+    .weight-log-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(6,20,38,.7);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px;}
+    .bmi-bar{position:relative;height:12px;border-radius:999px;background:linear-gradient(90deg,#38bdf8 0%,#22c55e 35%,#facc15 68%,#ef4444 100%);margin-top:10px;}
+    .bmi-marker{position:absolute;top:-4px;width:8px;height:20px;background:#fff;border-radius:999px;box-shadow:0 0 10px #fff;transform:translateX(-50%);}
+    .facts-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px;}
+    .fact-box{background:#eef2f7;border:1px solid #dbe3ee;border-radius:14px;padding:13px;}
+    .fact-label{font-size:12px;font-weight:700;color:#64748b;}
+    .fact-val{font-size:21px;font-weight:900;color:#0f172a;margin-top:3px;}
+    .goals-stack{display:flex;flex-direction:column;gap:22px;max-width:1180px;margin:0 auto;}
+    .plan-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start;}
+    .plan-macros{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;}
+    .plan-result-box{margin-top:16px;padding:14px;border-radius:16px;background:rgba(6,20,38,.78);border:1px solid rgba(56,189,248,.35);font-size:14px;line-height:1.55;}
+    .big-rate{font-size:22px;font-weight:900;color:#7dd3fc;padding-top:6px;}
+    .lock-status-bar{margin-top:14px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.35);font-size:13px;color:#fef08a;}
+    .lock-status-bar.none{background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.3);color:#bae6fd;}
+    .mode-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800;}
+    .warn-text{color:#fca5a5;font-weight:700;}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,8,18,.78);backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;}
+    .modal-card{width:100%;max-width:680px;max-height:92vh;overflow-y:auto;background:linear-gradient(180deg,#0e2648,#08192f);border:1px solid rgba(125,211,252,.35);border-radius:22px;padding:22px;}
+    .auth-card{width:100%;max-width:520px;max-height:94vh;overflow-y:auto;background:linear-gradient(180deg,#0f294f,#07182e);border:1.5px solid rgba(125,211,252,.45);border-radius:24px;padding:24px;}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(6,20,38,.7);padding:5px;border-radius:14px;border:1px solid var(--line);margin-top:16px;}
+    .auth-tab-btn{border:none;background:transparent;color:var(--muted);font-weight:800;font-size:14px;padding:9px 10px;border-radius:10px;cursor:pointer;font-family:inherit;}
+    .auth-tab-btn.active{background:linear-gradient(180deg,rgba(56,189,248,.35),rgba(14,116,144,.25));color:#fff;border:1px solid rgba(56,189,248,.55);}
+    .google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1e293b;font-weight:800;font-size:14px;border:1px solid #cbd5e1;border-radius:12px;padding:11px 14px;cursor:pointer;font-family:inherit;}
+    .divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:14px 0;}
+    .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line);}
+    .hidden{display:none!important;}
+    .guide-box{background:rgba(6,20,38,.72);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;font-size:14px;line-height:1.55;color:#dbeafe;}
+    .guide-box b{color:#7dd3fc;}
+    @media(max-width:1100px){.grid-home,.stats-layout{grid-template-columns:1fr;}.meal-cat-grid{grid-template-columns:repeat(2,1fr);}.plan-row{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:760px){.header-inner{padding:8px 10px;gap:6px;flex-wrap:wrap;justify-content:center;}.logo-box{width:118px;min-width:118px;height:38px;}.nav-btn{min-width:66px;padding:6px 8px;font-size:11px;}.avatar-btn{width:40px;height:40px;}main.app-main{padding:14px 12px 80px;}.glass,.light-card{padding:16px;}.donut-wrap{width:235px;height:235px;}.macro-track{width:52px;height:160px;}.meal-cat-grid,.plan-row,.plan-macros{grid-template-columns:1fr;}}
+  
+    .password-wrap{display:flex;align-items:stretch;gap:6px;}
+    .password-wrap input{min-width:0;flex:1;}
+    .password-eye{flex:0 0 44px;border:1px solid rgba(148,180,220,.3);border-radius:12px;background:rgba(56,189,248,.14);color:#bae6fd;font-size:18px;cursor:pointer;}
+    .password-eye[aria-pressed="true"]{background:rgba(34,197,94,.18);border-color:rgba(34,197,94,.5);}
+
+    /* MASSADELKIN 2026 — refreshed visual system */
+    :root{--line:rgba(148,190,230,.16);--text:#eef6ff;--muted:#91a9c5;--sky:#38bdf8;--deep:#071426;}
+    body{background:radial-gradient(ellipse at 50% -18%,rgba(14,116,190,.35),transparent 48%),linear-gradient(145deg,#071426 0%,#081a31 55%,#050e1c 100%);}
+    header.app-header{background:rgba(5,15,29,.86);border-bottom-color:rgba(125,211,252,.13);}
+    .header-inner{max-width:1560px;gap:18px;padding-top:12px;padding-bottom:12px;}
+    .logo-box{width:164px;min-width:164px;height:50px;background:transparent;border:0;box-shadow:none;padding:0 4px;border-radius:0;}
+    .logo-box img{width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 3px 8px rgba(56,189,248,.16));}
+    .cloud-save-status{font-size:11px;color:#93c5fd;white-space:nowrap;min-width:70px;text-align:right;}
+    .cloud-save-status.error{color:#fda4af;}
+    .cloud-save-status.ok{color:#86efac;}
+    nav.main-nav{background:rgba(12,31,55,.78);border-color:rgba(148,190,230,.13);border-radius:16px;}
+    .nav-btn{min-width:92px;padding:9px 15px;border-radius:12px;}
+    .nav-btn.active{background:linear-gradient(135deg,rgba(14,165,233,.25),rgba(37,99,235,.18));border-color:rgba(56,189,248,.38);box-shadow:inset 0 1px rgba(255,255,255,.06);}
+    .coin-pill{display:flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid rgba(250,204,21,.24);border-radius:13px;background:linear-gradient(135deg,rgba(120,83,18,.24),rgba(53,39,13,.2));color:#fde68a;font-weight:900;white-space:nowrap;font-size:14px;}
+    .coin-pill span{font-variant-numeric:tabular-nums;}
+    .guide-btn{width:38px;height:38px;border-color:rgba(148,190,230,.2);background:rgba(148,190,230,.08);color:#c6d8ed;}
+    .glass{background:linear-gradient(145deg,rgba(17,42,72,.88),rgba(8,25,47,.94));border-color:rgba(148,190,230,.14);box-shadow:0 18px 50px rgba(0,0,0,.2);}
+    .app-main{max-width:1560px!important;}
+    .season-hero{position:relative;overflow:hidden;padding:clamp(22px,4vw,42px);border-radius:26px;border:1px solid rgba(125,211,252,.24);background:radial-gradient(circle at 84% 20%,rgba(56,189,248,.2),transparent 30%),linear-gradient(120deg,#0c2442,#102f56 56%,#0b1d38);box-shadow:0 22px 55px rgba(0,0,0,.24);}
+    .season-hero:after{content:'❄';position:absolute;right:5%;top:-30px;font-size:190px;line-height:1;color:rgba(186,230,253,.055);pointer-events:none;}
+    .season-kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:900;color:#7dd3fc;}
+    .season-title{font-size:clamp(30px,5vw,48px);line-height:1.02;font-weight:950;letter-spacing:-.04em;margin:10px 0 8px;color:#f8fbff;}
+    .season-desc{max-width:560px;color:#b9cee5;font-size:14px;line-height:1.55;}
+    .season-level{display:flex;align-items:center;gap:12px;margin-top:24px;max-width:700px;}
+    .level-orb{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#38bdf8,#2563eb);color:#061426;font-size:23px;font-weight:950;box-shadow:0 8px 25px rgba(37,99,235,.3);flex:none;}
+    .season-progress{height:10px;background:rgba(3,13,27,.6);border:1px solid rgba(186,230,253,.13);border-radius:99px;overflow:hidden;}
+    .season-progress>span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#818cf8);box-shadow:0 0 16px rgba(56,189,248,.4);}
+    .pass-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px;}
+    .pass-reward{min-height:142px;position:relative;overflow:hidden;border:1px solid rgba(148,190,230,.15);border-radius:17px;padding:15px;background:linear-gradient(145deg,rgba(18,45,77,.9),rgba(8,24,44,.94));}
+    .pass-reward.current{border-color:rgba(56,189,248,.55);box-shadow:0 0 0 1px rgba(56,189,248,.12),0 10px 25px rgba(14,165,233,.1);}
+    .pass-reward.claimed{opacity:.72;}
+    .pass-reward .reward-icon{font-size:29px;margin:10px 0 7px;}
+    .pass-reward .reward-level{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8eabc8;font-weight:900;}
+    .pass-reward b{font-size:13px;display:block;}
+    .pass-reward small{color:#8eabc8;font-size:11px;}
+    .pass-reward .reward-status{position:absolute;right:10px;top:10px;font-size:10px;color:#7dd3fc;font-weight:900;}
+    .pass-two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:16px;}
+    .pass-task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(148,190,230,.1);}
+    .pass-task:last-child{border:0;padding-bottom:0;}
+    .task-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(56,189,248,.1);font-size:18px;flex:none;}
+    .task-copy{flex:1;min-width:0;}
+    .task-copy b{font-size:13px;}
+    .task-copy small{display:block;color:var(--muted);font-size:11px;margin-top:3px;}
+    .task-state{font-size:11px;font-weight:900;color:#7dd3fc;white-space:nowrap;}
+    .achievement-grid,.shop-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));}
+    .achievement-item,.shop-item{background:linear-gradient(145deg,rgba(17,43,74,.8),rgba(7,23,43,.9));border:1px solid rgba(148,190,230,.14);border-radius:16px;padding:15px;}
+    .shop-item{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:190px;}
+    .shop-item button{margin-top:auto;}
+    .shop-visual{width:100%;height:92px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle,rgba(56,189,248,.17),rgba(7,23,43,.45));font-size:42px;border:1px solid rgba(148,190,230,.1);}
+    .store-hero{padding:24px;border-radius:22px;background:linear-gradient(115deg,rgba(14,116,144,.24),rgba(30,64,175,.18));border:1px solid rgba(56,189,248,.2);}
+    .google-btn{border-radius:14px;box-shadow:0 5px 18px rgba(0,0,0,.12);transition:transform .18s,box-shadow .18s;}
+    .google-btn:hover{transform:translateY(-1px);box-shadow:0 9px 24px rgba(0,0,0,.18);}
+    @media(max-width:1000px){.header-inner{flex-wrap:wrap;justify-content:center}.pass-two-col{grid-template-columns:1fr}.pass-track{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(max-width:760px){.logo-box{width:118px;min-width:118px;height:38px}.nav-btn{min-width:58px;padding:7px 6px}.right-tools{gap:6px}.cloud-save-status{font-size:10px;min-width:54px}.header-inner{align-items:center}.main-nav{order:3;width:100%;justify-content:center;}}
+
+    #authModal{background:radial-gradient(ellipse at 50% 0%,#12315c 0%,#07172e 55%,#040f1e 100%);backdrop-filter:none;z-index:1000;overflow-y:auto;}
+    #authModal .auth-card{box-shadow:0 24px 80px rgba(0,0,0,.45);}
+
+
+    /* ===== Массаделкин: единая адаптивная дизайн-система ===== */
+    :root{
+      --line:rgba(148,190,230,.16);
+      --text:#edf5ff;
+      --muted:#9bb4d0;
+      --sky:#45c5ff;
+      --surface:rgba(13,34,61,.88);
+      --surface-strong:rgba(10,27,50,.96);
+      --radius-card:20px;
+    }
+    html{scroll-behavior:smooth;scroll-padding-top:90px;}
+    body{background:radial-gradient(ellipse at 50% -12%,#173c69 0%,#091b34 42%,#050f1e 100%);}
+    button{transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+    button:active{transform:scale(.98);}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px;}
+    .header-inner{min-height:76px;padding:9px 28px;}
+    .logo-box{min-width:174px;width:174px;height:52px;border-radius:15px;box-shadow:0 8px 28px rgba(14,165,233,.12);}
+    nav.main-nav{gap:4px;padding:5px;background:rgba(11,30,54,.88);border-color:rgba(148,190,230,.13);}
+    .nav-btn{min-width:108px;padding:9px 17px;gap:4px;border-radius:12px;font-size:12px;}
+    .nav-btn.active{background:linear-gradient(145deg,rgba(56,189,248,.23),rgba(37,99,235,.14));border-color:rgba(56,189,248,.35);box-shadow:inset 0 1px rgba(255,255,255,.06);}
+    .avatar-btn{width:46px;height:46px;}
+    main.app-main{padding:28px 28px 100px;}
+    .glass{background:linear-gradient(155deg,rgba(17,43,75,.94),rgba(8,25,47,.97));border-color:rgba(148,190,230,.15);border-radius:var(--radius-card);padding:22px;box-shadow:0 12px 32px rgba(0,0,0,.2);}
+    .glass:hover{border-color:rgba(125,211,252,.24);}
+    .light-card{border-radius:var(--radius-card);}
+    h2.section-title{letter-spacing:-.025em;}
+    .subtitle{line-height:1.5;}
+    .btn-primary,.btn-soft,.btn-danger{min-height:40px;border-radius:11px;}
+    .btn-primary{box-shadow:0 5px 16px rgba(2,132,199,.18);}
+    input,select,textarea{min-height:42px;border-radius:11px;}
+    .chart-box{border-radius:15px;background:rgba(4,17,33,.42);}
+    .meal-col{border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.1);}
+    .meal-item{line-height:1.35;}
+    .modal-backdrop{padding:18px;}
+    .modal-card{max-width:min(680px,100%);border-radius:22px;}
+    .cloud-save-status{white-space:nowrap;}
+
+    @media (min-width:1200px){
+      main.app-main{padding-left:36px;padding-right:36px;}
+      .grid-home,.stats-layout{gap:24px;}
+      .glass{padding:25px;}
+    }
+    @media (max-width:900px){
+      .header-inner{padding-left:18px;padding-right:18px;}
+      main.app-main{padding:20px 18px 100px;}
+      .grid-home,.stats-layout{grid-template-columns:1fr;gap:16px;}
+      .stack,.stats-col,.goals-stack{gap:16px;}
+      .meal-cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+      .plan-row{grid-template-columns:repeat(2,minmax(0,1fr));}
+    }
+    @media (max-width:640px){
+      html,body{width:100%;overflow-x:hidden;}
+      body{font-size:15px;}
+      header.app-header{position:sticky;top:0;z-index:80;}
+      .header-inner{min-height:60px;padding:8px 14px;gap:8px;justify-content:space-between;flex-wrap:nowrap;}
+      .brand-btn{gap:0;min-width:0;}
+      .logo-box{width:132px;min-width:132px;height:40px;border-radius:12px;padding:3px 7px;}
+      .right-tools{gap:8px;margin-left:auto;}
+      .cloud-save-status{font-size:10px;min-width:0;max-width:74px;overflow:hidden;text-overflow:ellipsis;}
+      .avatar-btn{width:39px;height:39px;border-width:1.5px;}
+      .avatar-fallback{font-size:17px;}
+      nav.main-nav,.main-nav{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));top:auto;z-index:120;width:auto;order:initial;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:7px;background:rgba(5,17,33,.96);border:1px solid rgba(125,211,252,.2);border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,.45);backdrop-filter:blur(18px);}
+      .nav-btn{min-width:0;width:100%;min-height:54px;padding:5px 3px;gap:3px;border-radius:12px;font-size:10px;}
+      .nav-btn svg{width:20px;height:20px;}
+      main.app-main{padding:16px 12px calc(100px + env(safe-area-inset-bottom));}
+      .glass{padding:16px;border-radius:17px;box-shadow:0 8px 22px rgba(0,0,0,.18);}
+      .grid-home,.stats-layout{grid-template-columns:minmax(0,1fr);gap:13px;}
+      .stack,.stats-col,.goals-stack{gap:13px;}
+      h2.section-title{font-size:19px;line-height:1.25;}
+      p.subtitle{font-size:12px;line-height:1.45;}
+      .glass > div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin-top:14px!important;}
+      .donut-wrap{width:min(66vw,240px);height:min(66vw,240px);}
+      .donut-value{font-size:34px;}
+      .macro-bars-row{gap:9px;margin-top:8px;}
+      .macro-track{width:100%;max-width:58px;height:112px;border-radius:12px;}
+      .macro-title{font-size:12px;margin-bottom:6px;}
+      .macro-caption{font-size:11px;line-height:1.3;}
+      .meal-cat-grid{grid-template-columns:1fr;gap:9px;margin-top:12px;}
+      .meal-col{min-height:0;padding:11px;border-radius:13px;}
+      .meal-item{font-size:12px;padding:9px;}
+      .info-grid-2,.facts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+      .info-stat-box,.fact-box{padding:10px;border-radius:12px;}
+      .info-stat-val,.fact-val{font-size:19px;}
+      .info-row{font-size:12px;gap:8px;padding:9px 10px;}
+      .chart-box{height:250px;padding:5px;margin-top:10px;}
+      .weight-log-list{max-height:190px;}
+      .plan-row,.plan-macros{grid-template-columns:1fr;gap:10px;}
+      .pass-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+      .pass-reward{min-height:125px;padding:11px;border-radius:14px;}
+      .season-hero{padding:18px;border-radius:18px;}
+      .season-hero:after{font-size:110px;top:-12px;}
+      .season-title{font-size:32px;}
+      .season-level{gap:9px;margin-top:17px;}
+      .level-orb{width:46px;height:46px;border-radius:14px;font-size:19px;}
+      .achievement-grid,.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+      .achievement-item,.shop-item{padding:11px;border-radius:13px;}
+      .shop-item{min-height:160px;}
+      .shop-visual{height:72px;font-size:34px;}
+      .store-hero{padding:17px;border-radius:17px;}
+      .modal-backdrop{padding:10px;align-items:flex-end;}
+      .modal-card{width:100%;max-width:100%;max-height:90dvh;overflow-y:auto;border-radius:20px 20px 14px 14px;padding:17px;}
+      #authModal{padding:12px;}
+      #authModal .auth-card{width:min(100%,440px);max-width:100%;padding:20px 16px;border-radius:20px;}
+      input,select,textarea{font-size:16px;min-height:44px;}
+      .btn-primary,.btn-soft,.btn-danger{min-height:42px;}
+      .guide-btn{width:39px;height:39px;}
+    }
+    @media (max-width:380px){
+      .logo-box{width:112px;min-width:112px;height:36px;}
+      .cloud-save-status{max-width:56px;}
+      .glass{padding:13px;}
+      .info-stat-val,.fact-val{font-size:17px;}
+      .achievement-grid,.shop-grid{grid-template-columns:1fr 1fr;}
+    }
+    /* Mobile header: keep the brand and account visible; navigation lives only in the bottom bar. */
+    @media (max-width:640px){
+      header.app-header{position:sticky;top:0;z-index:140;overflow:visible;padding-top:env(safe-area-inset-top);background:rgba(5,15,29,.97);}
+      .header-inner{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:54px;align-items:center;justify-content:stretch;gap:8px;padding:6px 12px!important;min-height:66px;max-width:100%;width:100%;box-sizing:border-box;}
+      .brand-btn{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:flex-start;min-width:0;max-width:100%;overflow:visible;padding:0;}
+      .logo-box{display:flex;align-items:center;justify-content:flex-start;width:clamp(116px,38vw,148px)!important;min-width:0!important;height:44px!important;padding:0!important;overflow:visible;}
+      .logo-box img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center;}
+      .right-tools{grid-column:2;grid-row:1;display:flex!important;align-items:center;justify-content:flex-end;gap:7px;margin:0!important;min-width:0;}
+      .cloud-save-status{max-width:64px;min-width:0;font-size:9px;line-height:1.15;white-space:normal;text-align:right;}
+      .avatar-btn{display:grid!important;place-items:center;flex:0 0 42px;width:42px!important;height:42px!important;min-width:42px;border-radius:50%;}
+      nav.main-nav,.main-nav{position:fixed!important;left:10px!important;right:10px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;top:auto!important;z-index:150!important;width:auto!important;order:initial!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+    }
+    @media (max-width:360px){
+      .header-inner{padding-left:9px!important;padding-right:9px!important;gap:5px;}
+      .logo-box{width:112px!important;height:40px!important;}
+      .cloud-save-status{max-width:48px;font-size:8px;}
+      .avatar-btn{flex-basis:39px;width:39px!important;height:39px!important;min-width:39px;}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important;}
+    }
+
+
+    /* v3: reliable iPhone header. Keep brand + account fixed at the top; keep section tabs at the bottom. */
+    @media (max-width: 640px) {
+      body { padding-top: calc(66px + env(safe-area-inset-top)); }
+      header.app-header {
+        position: fixed !important;
+        top: 0 !important; left: 0 !important; right: 0 !important;
+        width: 100% !important;
+        z-index: 999 !important;
+        padding-top: env(safe-area-inset-top) !important;
+        overflow: visible !important;
+        background: rgba(5, 15, 29, .98) !important;
+        border-bottom: 1px solid rgba(125, 211, 252, .24) !important;
+        box-shadow: 0 6px 20px rgba(0,0,0,.22) !important;
+      }
+      .header-inner {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 48px !important;
+        grid-template-rows: 56px !important;
+        width: 100% !important; max-width: 100% !important;
+        min-height: 56px !important;
+        padding: 5px 14px !important;
+        gap: 8px !important;
+        align-items: center !important;
+      }
+      .brand-btn { grid-column: 1 !important; grid-row: 1 !important; min-width: 0 !important; width: auto !important; max-width: 100% !important; }
+      .logo-box {
+        display: flex !important; visibility: visible !important; opacity: 1 !important;
+        width: min(46vw, 174px) !important; min-width: 120px !important; max-width: 174px !important;
+        height: 44px !important; padding: 2px 4px !important;
+        overflow: visible !important;
+      }
+      .logo-box img, .logo-box svg { display: block !important; visibility: visible !important; opacity: 1 !important; max-width: 100% !important; max-height: 100% !important; }
+      .right-tools { grid-column: 2 !important; grid-row: 1 !important; display: flex !important; justify-content: flex-end !important; align-items: center !important; margin: 0 !important; min-width: 44px !important; }
+      .cloud-save-status, .guide-btn { display: none !important; }
+      .avatar-btn { display: grid !important; visibility: visible !important; opacity: 1 !important; width: 44px !important; height: 44px !important; min-width: 44px !important; flex: 0 0 44px !important; }
+      nav.main-nav, .main-nav {
+        position: fixed !important; left: 10px !important; right: 10px !important;
+        top: auto !important; bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+        z-index: 998 !important; width: auto !important;
+      }
+      main.app-main { padding-top: 16px !important; padding-bottom: calc(104px + env(safe-area-inset-bottom)) !important; }
+    }
+    @media (max-width: 360px) {
+      .header-inner { padding-left: 10px !important; padding-right: 10px !important; }
+      .logo-box { min-width: 108px !important; width: 42vw !important; }
+    }
+
+</style>
+</head>
+<body>
+<div id="appShell">
+<header class="app-header">
+  <div class="header-inner">
+    <button id="brandBtn" class="brand-btn" title="На Парадную"><div id="logoBox" class="logo-box"></div></button>
+    <nav class="main-nav">
+      <button class="nav-btn active" data-tab="home">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h8V3H3v10zm10 8h8V11h-8v10zM3 21h8v-6H3v6zM13 3v6h8V3h-8z"/></svg>
+        <span>Парадная</span>
+      </button>
+      <button class="nav-btn" data-tab="stats">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M6 16l4-6 4 3 5-8"/></svg>
+        <span>Статистика</span>
+      </button>
+      <button class="nav-btn" data-tab="goals">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0-4a5 5 0 100-10 5 5 0 000 10zm0-4a1 1 0 100-2 1 1 0 000 2z"/></svg>
+        <span>Цели</span>
+      </button>
+    </nav>
+    <div class="right-tools">
+      <span id="cloudSaveStatus" class="cloud-save-status" role="status" aria-live="polite"> </span>
+      <button id="avatarBtn" class="avatar-btn" title="Аккаунт">
+        <img id="headerAvatar" class="hidden" alt="Аватар" />
+        <span id="headerAvatarFallback" class="avatar-fallback">М</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="app-main">
+  <!-- ПАРАДНАЯ -->
+  <section id="tab-home">
+    <div class="grid-home">
+      <div class="stack">
+        <div class="glass">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;">
+            <div>
+              <h2 class="section-title">Баланс БЖУ и калорий</h2>
+              <p class="subtitle">Серый сектор — недостаток до цели. При переборе диаграмма и столбики растут до 125% и останавливаются.</p>
+            </div>
+            <button id="toggleUnitBtn" class="btn-soft">Показать в: Ккал</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin-top:20px;">
+            <div>
+              <div id="donutWrap" class="donut-wrap">
+                <svg id="donutSvg" viewBox="0 0 200 200" style="width:100%;height:100%;"></svg>
+                <div class="donut-center">
+                  <div id="donutCenterLabel" class="donut-label">Осталось</div>
+                  <div id="donutCenterValue" class="donut-value">0</div>
+                  <div id="donutCenterUnit" class="donut-unit">ккал</div>
+                  <div id="donutOverBadge" class="over-badge hidden">перебор</div>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:13px;font-weight:600;">
+                <span><i style="width:11px;height:11px;border-radius:3px;background:var(--red);display:inline-block;margin-right:5px;"></i>Белки</span>
+                <span><i style="width:11px;height:11px;border-radius:3px;background:var(--yellow);display:inline-block;margin-right:5px;"></i>Жиры</span>
+                <span><i style="width:11px;height:11px;border-radius:3px;background:var(--green);display:inline-block;margin-right:5px;"></i>Углеводы</span>
+                <span><i style="width:11px;height:11px;border-radius:3px;background:var(--gray);display:inline-block;margin-right:5px;"></i>Недостаток</span>
+              </div>
+            </div>
+            <div>
+              <div class="macro-bars-row">
+                <div class="macro-col">
+                  <div class="macro-title" style="color:#fca5a5;">Белки</div>
+                  <div class="macro-track"><div id="barProtein" class="macro-fill" style="background:linear-gradient(180deg,#f87171,#ef4444);height:0%;"></div></div>
+                  <div id="barProteinText" class="macro-caption">0 / 0 г</div>
+                </div>
+                <div class="macro-col">
+                  <div class="macro-title" style="color:#fde047;">Жиры</div>
+                  <div class="macro-track"><div id="barFat" class="macro-fill" style="background:linear-gradient(180deg,#fde047,#eab308);height:0%;"></div></div>
+                  <div id="barFatText" class="macro-caption">0 / 0 г</div>
+                </div>
+                <div class="macro-col">
+                  <div class="macro-title" style="color:#86efac;">Углеводы</div>
+                  <div class="macro-track"><div id="barCarbs" class="macro-fill" style="background:linear-gradient(180deg,#4ade80,#16a34a);height:0%;"></div></div>
+                  <div id="barCarbsText" class="macro-caption">0 / 0 г</div>
+                </div>
+              </div>
+              <p style="font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0;">Максимум при переборе — 125%</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+            <div>
+              <h3 style="margin:0;font-size:19px;font-weight:800;">Отчёт веса за сегодня</h3>
+              <p id="homeWeightHint" class="subtitle">Вес пока не записан</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input id="homeWeightInput" type="number" step="0.1" placeholder="Вес, кг" style="width:130px;" />
+              <button id="homeWeightSave" class="btn-primary">Записать</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass" id="waterTrackerCard">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+            <div><h2 class="section-title">Водный баланс</h2><p class="subtitle">Отмечай выпитую обычную воду в течение дня. Цель — ориентир, её можно изменить.</p></div>
+            <span id="waterProgressLabel" class="mode-pill" style="background:rgba(56,189,248,.16);color:#7dd3fc;">0 / 2000 мл</span>
+          </div>
+          <div style="height:13px;background:rgba(148,180,220,.18);border-radius:99px;overflow:hidden;margin-top:14px;"><div id="waterProgressBar" style="height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#2563eb);border-radius:99px;transition:width .25s;"></div></div>
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:9px;margin-top:13px;align-items:end;">
+            <div><label class="field-label">Цель на день, мл</label><input id="waterGoalInput" type="number" min="250" max="6000" step="50" value="2000"></div>
+            <div><label class="field-label">Добавить, мл</label><input id="waterAmountInput" type="number" min="1" max="2000" step="50" value="250"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button type="button" class="btn-soft water-add-btn" data-ml="150">+150 мл</button>
+            <button type="button" class="btn-soft water-add-btn" data-ml="250">+250 мл</button>
+            <button type="button" class="btn-soft water-add-btn" data-ml="500">+500 мл</button>
+            <button type="button" id="waterAddCustomBtn" class="btn-primary" style="flex:1;">Добавить воду</button>
+          </div>
+          <div id="waterStatusText" style="font-size:12px;color:var(--muted);margin-top:9px;">Учитывается только вода, которую ты отметил вручную.</div>
+        </div>
+
+        <div class="glass">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h2 class="section-title">Питание</h2>
+              <p class="subtitle">Найди продукт в базе, проверь массу и добавь. Фото помогает распознать еду, но не выдумывает КБЖУ.</p>
+            </div>
+            <span style="font-size:13px;color:#7dd3fc;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);padding:5px 12px;border-radius:999px;">
+              Сегодня: <b id="mealTotalBadge">0 ккал</b>
+            </span>
+          </div>
+          <div style="display:grid;grid-template-columns:145px 1.4fr 115px auto;gap:8px;margin-top:14px;">
+            <select id="mealCategorySelect">
+              <option value="Завтрак">Завтрак</option>
+              <option value="Обед">Обед</option>
+              <option value="Ужин">Ужин</option>
+              <option value="Перекус">Перекус</option>
+              <option value="Напитки">Напитки</option>
+            </select>
+            <input id="mealTextInput" placeholder="Например: гречка 200г" />
+            <input id="mealGramsInput" type="number" placeholder="Граммы" />
+            <div style="display:flex;gap:6px;">
+              <button id="aiTextCalcBtn" class="btn-primary" style="flex:1;">Рассчитать</button>
+              <label class="btn-soft" style="display:flex;align-items:center;justify-content:center;padding:0 12px;cursor:pointer;">
+                📷
+                <input id="mealPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" />
+              </label>
+            </div>
+          </div>
+          <div id="aiStatusText" role="status" aria-live="polite" style="font-size:13px;color:#7dd3fc;margin-top:8px;min-height:18px;"></div>
+          <div id="recognizedFoodItems" style="display:grid;gap:6px;margin-top:8px;"></div>
+          <div id="foodSearchResults" style="display:grid;gap:8px;margin-top:8px;"></div>
+          <details style="margin-top:12px;border:1px solid var(--line);border-radius:13px;padding:12px;background:rgba(5,20,38,.35);">
+            <summary style="cursor:pointer;font-weight:800;color:#bae6fd;">＋ Добавить свой продукт с упаковки</summary>
+            <p class="subtitle" style="margin:8px 0;">Введи значения на 100 г с этикетки. После сохранения продукт появится в твоей личной базе.</p>
+            <label class="btn-soft" style="display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0;cursor:pointer;">
+              📷 Распознать таблицу с упаковки
+              <input id="nutritionLabelPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" />
+            </label>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+              <input id="customFoodName" placeholder="Название и бренд" style="grid-column:1/-1;" />
+              <input id="customFoodKcal" type="number" min="0" step="0.1" placeholder="Ккал / 100 г" />
+              <input id="customFoodProtein" type="number" min="0" step="0.1" placeholder="Белки, г" />
+              <input id="customFoodFat" type="number" min="0" step="0.1" placeholder="Жиры, г" />
+              <input id="customFoodCarbs" type="number" min="0" step="0.1" placeholder="Углеводы, г" />
+            </div>
+            <button id="saveCustomFoodBtn" class="btn-soft" style="margin-top:9px;width:100%;">Сохранить продукт</button>
+          </details>
+          <div id="mealCategoriesGrid" class="meal-cat-grid"></div>
+        </div>
+      </div>
+
+      <div class="light-card" style="display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:14px;">
+          <div>
+            <div style="font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#64748b;font-weight:800;">Информация</div>
+            <h2 style="margin:3px 0 0;font-size:26px;font-weight:900;color:#0f172a;">Твой день</h2>
+          </div>
+          <span id="homeDateBadge" style="font-size:13px;font-weight:700;background:#eef2f7;color:#334155;padding:5px 12px;border-radius:999px;"></span>
+        </div>
+        <div class="info-grid-2">
+          <div class="info-stat-box"><div class="info-stat-label">Норма калорий</div><div id="infoGoalKcal" class="info-stat-val">0</div></div>
+          <div class="info-stat-box"><div class="info-stat-label">Съедено</div><div id="infoEatenKcal" class="info-stat-val" style="color:#0369a1;">0</div></div>
+          <div class="info-stat-box"><div class="info-stat-label">Осталось / перебор</div><div id="infoRemainKcal" class="info-stat-val">0</div></div>
+          <div class="info-stat-box"><div class="info-stat-label">Белок на кг веса</div><div id="infoProteinPerKg" class="info-stat-val" style="color:#be123c;">0 г/кг</div></div>
+        </div>
+        <div id="infoBreakdownList" style="margin-top:14px;"></div>
+        <div id="homeAdviceBox" style="margin-top:auto;padding-top:16px;border-top:1px solid #e2e8f0;font-size:14px;line-height:1.5;color:#334155;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СТАТИСТИКА -->
+  <section id="tab-stats" class="hidden">
+    <div class="stats-layout">
+      <div class="stats-col">
+        <div class="glass">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h2 class="section-title">Динамика</h2>
+              <p class="subtitle">Ось Y — вес (кг), ось X — дата (ДД.ММ)</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <select id="statMetricSelect" style="width:auto;">
+                <option value="weight" selected>Вес (кг)</option>
+                <option value="kcal">Калории (ккал)</option>
+                <option value="protein">Белки (г)</option>
+                <option value="fat">Жиры (г)</option>
+                <option value="carbs">Углеводы (г)</option>
+              </select>
+              <select id="statPeriodSelect" style="width:auto;">
+                <option value="7">7 дней</option>
+                <option value="14" selected>14 дней</option>
+                <option value="30">30 дней</option>
+                <option value="90">90 дней</option>
+              </select>
+            </div>
+          </div>
+          <div class="chart-box">
+            <svg id="statsSvg"></svg>
+            <div id="chartTooltip" class="chart-tooltip"></div>
+          </div>
+        </div>
+
+        <div class="glass">
+          <h3 style="margin:0;font-size:19px;font-weight:800;">Индекс массы тела (ИМТ)</h3>
+          <p class="subtitle">По текущему весу из дневника и росту из аккаунта</p>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;">
+            <div style="font-size:32px;font-weight:900;color:#7dd3fc;" id="bmiValueText">—</div>
+            <div style="font-size:15px;font-weight:700;" id="bmiCategoryText">—</div>
+          </div>
+          <div class="bmi-bar"><div id="bmiMarker" class="bmi-marker" style="left:50%;"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px;">
+            <span>16</span><span>18.5 норма</span><span>25</span><span>30</span><span>40</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-col">
+        <div class="glass">
+          <h2 class="section-title">Дневник веса</h2>
+          <p class="subtitle">Выбери дату, впиши вес и сохрани — точка появится на графике</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+            <div><label class="field-label">Дата</label><input id="statWeightDate" type="date" /></div>
+            <div><label class="field-label">Вес, кг</label><input id="statWeightInput" type="number" step="0.1" placeholder="например 84.5" /></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button id="statWeightSave" class="btn-primary" style="flex:1;">Сохранить вес</button>
+            <button id="statWeightToday" class="btn-soft">Сегодня</button>
+          </div>
+          <div id="statWeightStatus" style="font-size:12px;color:#7dd3fc;margin-top:6px;min-height:16px;"></div>
+          <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--muted);margin-top:12px;">Записи по датам</div>
+          <div id="weightLogList" class="weight-log-list"></div>
+        </div>
+
+        <div class="light-card">
+          <div style="font-size:12px;text-transform:uppercase;color:#64748b;font-weight:800;">Статистика и факты</div>
+          <h2 style="margin:4px 0 0;font-size:26px;font-weight:900;color:#0f172a;">Твои показатели</h2>
+          <div id="factsGrid" class="facts-grid"></div>
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid #e2e8f0;">
+            <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:#64748b;margin-bottom:8px;">Полезные факты под тебя</div>
+            <ul id="factsList" style="margin:0;padding-left:18px;color:#334155;font-size:14px;line-height:1.55;"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЦЕЛИ -->
+  <section id="tab-goals" class="hidden">
+    <div class="goals-stack">
+      <div class="glass">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h2 class="section-title">Мои цели</h2>
+            <p class="subtitle">Режим переключается сам: меньше текущего — Похудение, больше — Набор массы.</p>
+          </div>
+          <span id="myGoalModeBadge" class="mode-pill" style="background:rgba(56,189,248,.18);color:#7dd3fc;">Похудение</span>
+        </div>
+        <div style="margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);font-size:14px;">
+          Текущий вес: <b id="goalCurrentWeightLabel">—</b> кг · Рост: <b id="goalHeightLabel">—</b> см
+        </div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end;margin-top:18px;">
+          <div>
+            <label class="field-label" style="font-size:15px;">Желаемый вес (кг)</label>
+            <input id="goalTargetWeight" type="number" step="0.1" style="font-size:22px;font-weight:800;padding:12px 14px;" />
+          </div>
+          <button id="saveMyGoalBtn" class="btn-primary" style="height:50px;padding:0 24px;">Сохранить цель</button>
+        </div>
+        <div id="goalValidationHint" style="font-size:13px;color:#fde047;margin-top:10px;min-height:18px;"></div>
+        <div id="targetBmiPreview" class="guide-box" style="margin-top:8px;">Укажи рост и желаемый вес — здесь появится ИМТ желаемого веса.</div>
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);">
+          <b style="color:#e2e8f0;">Текущий сохранённый план:</b>
+          <div id="currentPlanSummary" style="margin-top:6px;"></div>
+        </div>
+      </div>
+
+      <div class="glass">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h2 class="section-title">План</h2>
+            <p class="subtitle">Зафиксируй замком 🔒 один параметр (Ккал, Дни, Б/Ж/У) — ИИ подстроит остальные. Минимум 800 ккал, ниже 1500 — предупреждение.</p>
+          </div>
+          <div style="min-width:210px;">
+            <label class="field-label">Режим (авто по весу)</label>
+            <select id="planModeSelect">
+              <option value="lose">Похудение</option>
+              <option value="gain">Набор массы</option>
+              <option value="maintain">Поддержание веса</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="plan-row" style="margin-top:16px;">
+          <div>
+            <div class="field-head-row">
+              <label class="field-label">Ккал / сут</label>
+              <button type="button" class="lock-btn" data-lock="kcal">🔓</button>
+            </div>
+            <input id="planKcal" type="number" step="10" placeholder="2000" />
+          </div>
+          <div>
+            <div class="field-head-row">
+              <label class="field-label">Дней до цели</label>
+              <button type="button" class="lock-btn" data-lock="days">🔓</button>
+            </div>
+            <input id="planDays" type="number" step="1" min="1" placeholder="60" />
+          </div>
+          <div>
+            <label class="field-label">В неделю (расчёт)</label>
+            <div id="planWeeklyRate" class="big-rate">0.00 кг</div>
+          </div>
+          <div>
+            <label class="field-label">До цели / ИМТ</label>
+            <div id="planTargetInfo" style="font-size:14px;font-weight:700;color:#cbd5e1;padding-top:4px;">—</div>
+          </div>
+        </div>
+
+        <div class="plan-macros">
+          <div>
+            <div class="field-head-row">
+              <label class="field-label">Белки (Б), г</label>
+              <button type="button" class="lock-btn" data-lock="protein">🔓</button>
+            </div>
+            <input id="planProtein" type="number" step="1" placeholder="140" />
+          </div>
+          <div>
+            <div class="field-head-row">
+              <label class="field-label">Жиры (Ж), г</label>
+              <button type="button" class="lock-btn" data-lock="fat">🔓</button>
+            </div>
+            <input id="planFat" type="number" step="1" placeholder="65" />
+          </div>
+          <div>
+            <div class="field-head-row">
+              <label class="field-label">Углеводы (У), г</label>
+              <button type="button" class="lock-btn" data-lock="carbs">🔓</button>
+            </div>
+            <input id="planCarbs" type="number" step="1" placeholder="210" />
+          </div>
+        </div>
+
+        <div id="lockStatusBar" class="lock-status-bar none">
+          <span id="lockStatusText">🔓 Ничего не зафиксировано — ИИ рассчитает всё</span>
+        </div>
+        <div class="plan-result-box" id="planAdviceBox">Нажми «Рассчитать с помощью ИИ» или впиши значения вручную.</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center;">
+          <button id="planAiCalcBtn" class="btn-primary">Рассчитать с помощью ИИ</button>
+          <button id="planSaveBtn" class="btn-soft">Сохранить план</button>
+          <span id="planSaveHint" style="font-size:13px;color:var(--muted);"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<!-- ГАЙД -->
+<div id="guideModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;font-size:22px;font-weight:900;color:#f8fafc;">Гайд по Массаделкину</h2>
+      <button id="closeGuideBtn" class="btn-soft">✕ Закрыть</button>
+    </div>
+    <div class="guide-box">
+      <b>1. Парадная</b><br>
+      Здесь видно, сколько ккал и БЖУ осталось до цели. Серый сектор — недостаток. Если съел больше — появятся проценты перебора и бейдж «перебор».<br><br>
+      <b>2. Питание</b><br>
+      Выбери приём пищи (Завтрак/Обед/Ужин/Перекус/Напитки), напиши блюдо и граммы или нажми 📷. КБЖУ берётся из базы или с этикетки; распознавание фото оценивает только название и примерную массу.<br><br>
+      <b>3. Вес</b><br>
+      Пиши вес утром натощак. Точка сразу появится на графике в «Статистике». Последний вес синхронизируется с профилем и целью.<br><br>
+      <b>4. Цели и План</b><br>
+      В «Моих целях» укажи желаемый вес. Режим сам станет «Похудение», «Набор» или «Поддержание». В «Плане» можно зафиксировать 🔒 <b>один</b> параметр (Ккал, Дни, Белки, Жиры или Углеводы) — ИИ подстроит остальные. Если поставить мало дней, калории могут опуститься ниже 1500 — появится предупреждение, но расчёт не блокируется.<br><br>
+      <b>5. Статистика</b><br>
+      График веса (Y — кг, X — даты), дневник веса, ИМТ и полезные факты. Вес из дневника всегда подтягивается в аккаунт.<br><br>
+      <b>6. Профиль (круглая аватарка)</b><br>
+      Управление личными данными, аватаром, ИИ-настройками, экспортом и импортом данных, а также выход из аккаунта.
+    </div>
+  </div>
+</div>
+
+<!-- АВТОРИЗАЦИЯ -->
+<div id="authModal" class="modal-backdrop hidden">
+  <div class="auth-card">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div id="authLogoBox" class="logo-box" style="min-width:150px;height:48px;"></div>
+      <div>
+        <div style="font-size:18px;font-weight:900;color:#e0f2fe;">Массаделкин</div>
+        <div style="font-size:11px;color:#7dd3fc;letter-spacing:.08em;text-transform:uppercase;">Твой путь к форме</div>
+      </div>
+    </div>
+    <h2 style="margin:16px 0 0;font-size:22px;font-weight:900;color:#f8fafc;">Добро пожаловать</h2>
+    <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">Зарегистрируйся, войди или загрузи данные.</p>
+
+    <button id="googleAuthBtn" class="google-btn" style="margin-top:16px;"><span aria-hidden="true" style="font-size:18px;font-weight:900;color:#4285F4">G</span> Продолжить с Google</button>
+    <div class="divider">или по email</div>
+
+    <div class="auth-tabs">
+      <button id="authTabReg" class="auth-tab-btn active">Регистрация</button>
+      <button id="authTabLogin" class="auth-tab-btn">Вход</button>
+    </div>
+
+    <div id="authPanelReg" style="margin-top:14px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div><label class="field-label">Имя</label><input id="regName" placeholder="Атлет" /></div>
+        <div><label class="field-label">Email</label><input id="regEmail" type="email" placeholder="you@mail.ru" /></div>
+        <div><label class="field-label">Рост, см</label><input id="regHeight" type="number" min="100" max="250" placeholder="Необязательно" /></div>
+        <div><label class="field-label">Текущий вес</label><input id="regWeight" type="number" step="0.1" min="30" max="300" placeholder="Необязательно" /></div>
+        <div><label class="field-label">Желаемый вес</label><input id="regTargetWeight" type="number" step="0.1" min="30" max="300" placeholder="Необязательно" /></div>
+        <div><label class="field-label">Пароль</label><div class="password-wrap"><input id="regPassword" type="password" placeholder="••••••" /><button type="button" class="password-eye" data-password-target="regPassword" aria-label="Показать пароль" title="Показать пароль">◉</button></div></div>
+      </div>
+      <button id="regSubmitBtn" class="btn-primary" style="width:100%;margin-top:14px;padding:12px;">Создать аккаунт</button>
+    </div>
+
+    <div id="authPanelLogin" style="margin-top:14px;" class="hidden">
+      <div style="display:grid;gap:10px;">
+        <div><label class="field-label">Email</label><input id="loginEmail" type="email" /></div>
+        <div><label class="field-label">Пароль</label><div class="password-wrap"><input id="loginPassword" type="password" /><button type="button" class="password-eye" data-password-target="loginPassword" aria-label="Показать пароль" title="Показать пароль">◉</button></div></div>
+      </div>
+      <button id="loginSubmitBtn" class="btn-primary" style="width:100%;margin-top:14px;padding:12px;">Войти</button>
+      <button id="forgotPasswordBtn" type="button" class="btn-soft" style="width:100%;margin-top:9px;">Забыли пароль?</button>
+    </div>
+
+    <div id="authPanelReset" class="hidden" style="margin-top:14px;">
+      <p style="color:var(--muted);font-size:13px;">Введите новый пароль для аккаунта.</p>
+      <label class="field-label">Новый пароль</label>
+      <div class="password-wrap"><input id="newPasswordInput" type="password" placeholder="Минимум 6 символов" /><button type="button" class="password-eye" data-password-target="newPasswordInput" aria-label="Показать пароль" title="Показать пароль">◉</button></div>
+      <button id="saveNewPasswordBtn" type="button" class="btn-primary" style="width:100%;margin-top:12px;padding:12px;">Сохранить новый пароль</button>
+    </div>
+
+    <div class="divider">или загрузи данные</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <label class="btn-soft" style="cursor:pointer;flex:1;text-align:center;">
+        📂 Загрузить JSON
+        <input id="authImportInput" type="file" accept="application/json" class="hidden" />
+      </label>
+      <button id="authGuestBtn" class="btn-soft" style="flex:1;">Продолжить как гость</button>
+    </div>
+  </div>
+</div>
+
+<!-- ПРОФИЛЬ -->
+<div id="profileModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <div>
+        <div style="font-size:12px;text-transform:uppercase;color:#7dd3fc;font-weight:800;">Аккаунт</div>
+        <h2 style="margin:3px 0 0;font-size:24px;font-weight:900;color:#f8fafc;">Профиль и данные</h2>
+      </div>
+      <button id="closeModalBtn" class="btn-soft">✕ Закрыть</button>
+    </div>
+    <div id="profileAccountBadge" style="margin-top:10px;font-size:12px;color:#7dd3fc;"></div>
+
+    <div style="display:flex;align-items:center;gap:16px;margin-top:14px;">
+      <div style="width:82px;height:82px;border-radius:50%;background:#102a4e;border:2px solid #38bdf8;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <img id="modalAvatarPreview" class="hidden" style="width:100%;height:100%;object-fit:cover;" alt="Аватар" />
+        <span id="modalAvatarFallback" style="font-size:30px;font-weight:900;color:#bae6fd;">М</span>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
+        <input id="profileNameInput" placeholder="Имя" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <label class="btn-soft" style="cursor:pointer;font-size:12px;padding:7px 11px;">
+            Загрузить аватар
+            <input id="avatarFileInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="googleLinkBtn" class="btn-soft" style="font-size:12px;padding:7px 11px;">Привязать Google (демо)</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;">
+      <label class="field-label">Описание профиля</label>
+      <textarea id="profileBioInput" rows="2"></textarea>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px;">
+      <div><label class="field-label">Пол</label><select id="profileGender"><option value="">Не выбран</option><option value="male">Муж</option><option value="female">Жен</option></select></div>
+      <div><label class="field-label">Возраст</label><input id="profileAge" type="number" /></div>
+      <div><label class="field-label">Рост, см</label><input id="profileHeight" type="number" /></div>
+      <div><label class="field-label">Вес, кг</label><input id="profileWeight" type="number" step="0.1" /></div>
+      <div><label class="field-label">Активность</label>
+        <select id="profileActivity">
+          <option value="">Не выбрана</option>
+          <option value="1.2">Мин.</option>
+          <option value="1.375">Средн.</option>
+          <option value="1.55">Выс.</option>
+          <option value="1.725">Оч. выс.</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="saveProfileBtn" class="btn-primary" style="margin-top:12px;">Сохранить профиль</button>
+
+
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;">
+      <button id="exportBtn" class="btn-soft">Скачать JSON</button>
+      <label class="btn-soft" style="cursor:pointer;">
+        Загрузить JSON
+        <input id="importInput" type="file" accept="application/json" class="hidden" />
+      </label>
+      <button id="logoutBtn" class="btn-soft">Выйти</button>
+      <button id="resetBtn" class="btn-danger">Сбросить всё</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://dcuieudwbzjvfooknpui.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_USKUDcUaS5gs3l6L9e8gfQ_Cof4fPxH';
+  const massadelkinSupabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  let cloudUser = null;
+  let cloudReady = false;
+  let authTransition = false;
+  let cloudSaveQueue = Promise.resolve();
+  let cloudSaveSequence = 0;
+
+  const STORAGE_KEY = 'massadelkin_app_v11';
+  const PENDING_SAVE_KEY = STORAGE_KEY + '_pending_cloud_save';
+
+  const DEFAULT_LOGO_SVG = `
+    <svg viewBox="0 0 260 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="silGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="60%" stop-color="#bae6fd"/>
+          <stop offset="100%" stop-color="#38bdf8"/>
+        </linearGradient>
+      </defs>
+      <path d="M22 48 C22 33, 34 22, 52 22 C63 22, 72 26, 76 34 C86 28, 98 25, 112 26 C109 31, 109 38, 116 44 C121 48, 124 53, 124 58 L58 58 C37 58, 22 56, 22 48 Z" fill="url(#silGrad)" fill-opacity="0.92"/>
+      <path d="M168 30 C174 24, 179 15, 177 6 C186 11, 193 20, 188 31 C186 35, 180 36, 177 32 C175 36, 170 36, 168 30 Z" fill="#fde047" fill-opacity="0.95"/>
+      <rect x="160" y="40" width="44" height="22" rx="7" fill="url(#silGrad)" fill-opacity="0.88"/>
+      <path d="M169 44 V58 M174 44 V58 M180 44 V58 M186 44 V58 M192 44 V58 M197 44 V58" stroke="#0b2242" stroke-width="2" stroke-linecap="round"/>
+      <text x="130" y="78" text-anchor="middle" fill="#f0f9ff" font-family="Arial, sans-serif" font-size="16.5" font-weight="900" letter-spacing="1.4">Массаделкин</text>
+    </svg>`;
+
+  const defaultState = {
+    user: { loggedIn: false, provider: '', email: '', name: '' },
+    profile: { name: 'Атлет', bio: '', avatar: '', logo: '', gender: '', age: null, height: null, weight: null, activity: null },
+    goals: { kcal: 2200, protein: 160, fat: 70, carbs: 240, targetWeight: null, mode: 'maintain' },
+    lockedPlanField: null,
+    planDays: 60,
+    days: {},
+    customFoods: [],
+    waterGoalMl: null,
+    donutUnit: 'kcal',
+    googleLinked: false
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const num = (v) => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : 0; };
+  const r1 = (v) => Math.round((+v || 0) * 10) / 10;
+  const r2 = (v) => Math.round((+v || 0) * 100) / 100;
+  const todayStr = () => new Date().toLocaleDateString('sv-SE');
+  const dateOffset = (delta) => { const d = new Date(); d.setDate(d.getDate() + delta); return d.toLocaleDateString('sv-SE'); };
+  const fmtDateShort = (iso) => { const p = String(iso).split('-'); return p.length === 3 ? `${p[2]}.${p[1]}` : iso; };
+  const addDaysStr = (iso, days) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + Math.round(days)); return d.toLocaleDateString('sv-SE'); };
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function deepMerge(base, extra) {
+    // Сохраняем все динамические ключи (например, даты в state.days),
+    // одновременно дополняя отсутствующие поля значениями по умолчанию.
+    if (Array.isArray(extra)) return extra.slice();
+    if (!extra || typeof extra !== 'object') return extra === undefined ? base : extra;
+    if (!base || typeof base !== 'object' || Array.isArray(base)) return { ...extra };
+    const out = { ...base };
+    for (const k of Object.keys(extra)) {
+      const value = extra[k];
+      if (value && typeof value === 'object') {
+        if (Array.isArray(value)) out[k] = value.slice();
+        else out[k] = deepMerge(base[k] && typeof base[k] === 'object' && !Array.isArray(base[k]) ? base[k] : {}, value);
+      } else {
+        out[k] = value;
+      }
+    }
+    return out;
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? deepMerge(JSON.parse(JSON.stringify(defaultState)), JSON.parse(raw)) : JSON.parse(JSON.stringify(defaultState));
+    } catch { return JSON.parse(JSON.stringify(defaultState)); }
+  }
+
+  let state = loadState();
+  let currentDate = todayStr();
+  function setCloudSaveStatus(message, kind = '') {
+    const el = $('cloudSaveStatus');
+    if (!el) return;
+    el.textContent = message;
+    el.className = 'cloud-save-status' + (kind ? ' ' + kind : '');
+  }
+
+  const save = () => {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {
+      console.error('Не удалось сохранить локальные данные:', e);
+      setCloudSaveStatus('Ошибка памяти', 'error');
+    }
+    if (cloudUser && cloudReady && !authTransition) {
+      // Возвращаем Promise, чтобы критические действия (вес и профиль)
+      // могли дождаться подтверждения записи в Supabase.
+      const task = saveStateToCloud();
+      task.catch(err => {
+        console.error('Ошибка сохранения в облако:', err);
+        setCloudSaveStatus('Не сохранено', 'error');
+      });
+      return task;
+    }
+    return Promise.resolve(false);
+  };
+
+  function saveStateToCloud(snapshot = state) {
+    if (!cloudUser || !cloudReady) return Promise.resolve(false);
+    const userId = cloudUser.id;
+    const cloudState = JSON.parse(JSON.stringify(snapshot)); delete cloudState.apiKey;
+    const savedAt = new Date().toISOString();
+    const sequence = ++cloudSaveSequence;
+    try {
+      localStorage.setItem(PENDING_SAVE_KEY, JSON.stringify({ userId, state: cloudState, savedAt, sequence }));
+    } catch (e) {
+      console.error('Не удалось подготовить резервное сохранение:', e);
+    }
+    setCloudSaveStatus('Сохранение…');
+    cloudSaveQueue = cloudSaveQueue.catch(() => false).then(async () => {
+      if (!cloudUser || cloudUser.id !== userId || !cloudReady) return false;
+      const { error } = await massadelkinSupabaseClient.from('user_data').upsert({
+        user_id: userId,
+        data: cloudState,
+        updated_at: savedAt
+      }, { onConflict: 'user_id' });
+      if (error) throw error;
+      let latestPending = null;
+      try {
+        latestPending = JSON.parse(localStorage.getItem(PENDING_SAVE_KEY) || 'null');
+        if (latestPending && latestPending.userId === userId && latestPending.sequence === sequence) {
+          localStorage.removeItem(PENDING_SAVE_KEY);
+          latestPending = null;
+        }
+      } catch (e) {}
+      if (!latestPending || latestPending.userId !== userId) setCloudSaveStatus('Сохранено', 'ok');
+      else if (latestPending.sequence > sequence) setCloudSaveStatus('Сохранение…');
+      return true;
+    });
+    return cloudSaveQueue;
+  }
+
+  // Не допускаем параллельную загрузку одного аккаунта из SIGNED_IN,
+  // getSession и обработчика кнопки входа.
+  let cloudLoadPromise = null;
+  let cloudLoadingUserId = null;
+  function loadStateFromCloud(user) {
+    if (cloudLoadPromise && cloudLoadingUserId === user.id) return cloudLoadPromise;
+    cloudLoadingUserId = user.id;
+    cloudLoadPromise = loadStateFromCloudOnce(user).finally(() => {
+      if (cloudLoadingUserId === user.id) {
+        cloudLoadPromise = null;
+        cloudLoadingUserId = null;
+      }
+    });
+    return cloudLoadPromise;
+  }
+
+  async function loadStateFromCloudOnce(user) {
+    cloudReady = false;
+    cloudUser = user;
+    const { data, error } = await massadelkinSupabaseClient.from('user_data').select('data,updated_at').eq('user_id', user.id).maybeSingle();
+    if (error) throw error;
+    let cloudData = data && data.data && typeof data.data === 'object' ? data.data : null;
+    // If a previous save was interrupted by a refresh, prefer its newer local snapshot.
+    let pending = null;
+    try { pending = JSON.parse(localStorage.getItem(PENDING_SAVE_KEY) || 'null'); } catch (e) {}
+    const pendingIsNewer = pending && pending.userId === user.id && (!data?.updated_at || Date.parse(pending.savedAt) > Date.parse(data.updated_at));
+    if (pendingIsNewer && pending.state && typeof pending.state === 'object') {
+      cloudData = pending.state;
+      state = deepMerge(JSON.parse(JSON.stringify(defaultState)), cloudData);
+    } else if (cloudData) {
+      state = deepMerge(JSON.parse(JSON.stringify(defaultState)), cloudData);
+      if (pending && pending.userId === user.id) {
+        try { localStorage.removeItem(PENDING_SAVE_KEY); } catch (e) {}
+      }
+    } else {
+      state.user = { loggedIn: true, provider: user.app_metadata?.provider || 'email', email: user.email || '', name: user.user_metadata?.name || state.profile.name || 'Атлет' };
+    }
+    state.user = { loggedIn: true, provider: user.app_metadata?.provider || 'email', email: user.email || '', name: state.profile.name || user.user_metadata?.name || 'Атлет' };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    cloudReady = true;
+    if (pendingIsNewer || !cloudData) await saveStateToCloud(state);
+    refreshAll(); renderGoalsTab(); renderStats();
+  }
+
+  async function initializeCloudAuth() {
+    // Важно: подписываемся на события Supabase ДО getSession(),
+    // иначе событие PASSWORD_RECOVERY может прийти до установки обработчика.
+    let passwordRecoveryMode = false;
+    massadelkinSupabaseClient.auth.onAuthStateChange((event, sessionNow) => {
+      if (authTransition) return;
+      if (event === 'PASSWORD_RECOVERY') {
+        passwordRecoveryMode = true;
+        cloudUser = null;
+        cloudReady = false;
+        showAuthModal();
+        $('authPanelReg').classList.add('hidden');
+        $('authPanelLogin').classList.add('hidden');
+        $('authPanelReset').classList.remove('hidden');
+        $('authTabReg').classList.remove('active');
+        $('authTabLogin').classList.remove('active');
+        return;
+      }
+      if (sessionNow?.user && event === 'SIGNED_IN' && !passwordRecoveryMode) {
+        // Не выполняем асинхронные запросы прямо внутри callback Supabase.
+        Promise.resolve().then(async () => {
+          try { await loadStateFromCloud(sessionNow.user); hideAuthModal(); }
+          catch (e) { console.error(e); alert('Ошибка загрузки аккаунта: ' + e.message); }
+        });
+      }
+    });
+
+    const { data: { session }, error } = await massadelkinSupabaseClient.auth.getSession();
+    if (error) console.error(error);
+    if (passwordRecoveryMode) {
+      // Пользователь вернулся по ссылке восстановления — оставляем форму нового пароля.
+      showAuthModal();
+      $('authPanelReg').classList.add('hidden');
+      $('authPanelLogin').classList.add('hidden');
+      $('authPanelReset').classList.remove('hidden');
+      $('authTabReg').classList.remove('active');
+      $('authTabLogin').classList.remove('active');
+    } else if (session?.user) {
+      try { await loadStateFromCloud(session.user); hideAuthModal(); }
+      catch (e) { console.error(e); alert('Не удалось загрузить данные из облака: ' + e.message); showAuthModal(); }
+    } else {
+      cloudUser = null; cloudReady = false;
+      // A guest who already chose guest mode on this device can continue locally.
+      // First-time visitors (or users who signed out) must choose register/login/guest.
+      if (state?.user?.loggedIn && state.user.provider === 'guest') {
+        refreshAll(); renderGoalsTab(); renderStats();
+        $('authModal').classList.add('hidden');
+        $('appShell').classList.remove('hidden');
+      } else {
+        clearAuthForm();
+        showAuthModal();
+      }
+    }
+  }
+
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && cloudUser && cloudReady && !authTransition) {
+      void saveStateToCloud().catch(err => console.error('Сохранение при уходе со страницы не удалось:', err));
+    }
+  });
+
+  function getDay(date = currentDate) {
+    if (!state.days[date]) state.days[date] = { weight: null, meals: [], waterMl: 0 };
+    if (!Array.isArray(state.days[date].meals)) state.days[date].meals = [];
+    if (!Number.isFinite(Number(state.days[date].waterMl))) state.days[date].waterMl = 0;
+    return state.days[date];
+  }
+
+  function dayTotals(date = currentDate) {
+    return getDay(date).meals.reduce((a, m) => {
+      a.kcal += +m.kcal || 0; a.protein += +m.protein || 0; a.fat += +m.fat || 0; a.carbs += +m.carbs || 0;
+      return a;
+    }, { kcal: 0, protein: 0, fat: 0, carbs: 0 });
+  }
+
+  function getCurrentWeight() {
+    const dates = Object.keys(state.days).filter(d => state.days[d]?.weight != null).sort();
+    return dates.length ? +state.days[dates[dates.length - 1]].weight : (Number.isFinite(+state.profile.weight) && state.profile.weight !== null ? +state.profile.weight : null);
+  }
+
+  const calcBMI = (w, h) => (!w || !h) ? 0 : r1(w / ((h / 100) ** 2));
+  const bmiCat = (b) => !b ? '—' : b < 18.5 ? 'Недостаточный вес' : b < 25 ? 'Норма' : b < 30 ? 'Избыточный вес' : 'Ожирение';
+  const calcBMR = (w, h, a, g) => g === 'female' ? 10*w + 6.25*h - 5*a - 161 : 10*w + 6.25*h - 5*a + 5;
+  const calcTDEE = () => { const p = state.profile, w = getCurrentWeight(); if (!w || !p.height || !p.age || !p.gender || !p.activity) return null; return Math.round(calcBMR(w, p.height, p.age, p.gender) * p.activity); };
+
+  const modeLabel = (m) => m === 'lose' ? 'Похудение' : m === 'gain' ? 'Набор массы' : 'Поддержание веса';
+  const modeColor = (m) => m === 'lose' ? { bg: 'rgba(74,222,128,.16)', color: '#86efac' } : m === 'gain' ? { bg: 'rgba(250,204,21,.16)', color: '#fde047' } : { bg: 'rgba(56,189,248,.16)', color: '#7dd3fc' };
+
+  function renderLogoInto(el) {
+    if (!el) return;
+    el.innerHTML = `<img src="data:image/webp;base64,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" alt="Логотип Массаделкин">`;
+  }
+
+
+  function renderProfileUI() {
+    const p = state.profile;
+    renderLogoInto($('logoBox'));
+    renderLogoInto($('authLogoBox'));
+
+    if (p.avatar) {
+      $('headerAvatar').src = p.avatar; $('headerAvatar').classList.remove('hidden'); $('headerAvatarFallback').classList.add('hidden');
+      $('modalAvatarPreview').src = p.avatar; $('modalAvatarPreview').classList.remove('hidden'); $('modalAvatarFallback').classList.add('hidden');
+    } else {
+      $('headerAvatar').classList.add('hidden'); $('headerAvatarFallback').classList.remove('hidden');
+      $('headerAvatarFallback').textContent = (p.name || 'М').trim().charAt(0).toUpperCase();
+      $('modalAvatarPreview').classList.add('hidden'); $('modalAvatarFallback').classList.remove('hidden');
+      $('modalAvatarFallback').textContent = (p.name || 'М').trim().charAt(0).toUpperCase();
+    }
+
+    $('profileNameInput').value = p.name || '';
+    $('profileBioInput').value = p.bio || '';
+    $('profileGender').value = p.gender || 'male';
+    $('profileAge').value = p.age ?? '';
+    $('profileHeight').value = p.height ?? '';
+    $('profileWeight').value = getCurrentWeight() ?? '';
+    $('profileActivity').value = p.activity == null ? '' : String(p.activity);
+    $('googleLinkBtn').textContent = state.googleLinked ? '✅ Google привязан' : 'Google: вход через окно авторизации';
+
+    const u = state.user;
+    $('profileAccountBadge').textContent = (u.loggedIn
+      ? `Вы вошли: ${u.email || u.name || 'Аккаунт'} (${u.provider === 'google' ? 'Google' : u.provider === 'guest' ? 'Гость' : 'Email'})`
+      : 'Гостевой режим');
+  }
+
+  function buildDonutSvg(segments) {
+    const r = 74, sw = 28, c = 2 * Math.PI * r;
+    let off = 0;
+    let html = `<circle cx="100" cy="100" r="${r}" fill="none" stroke="rgba(143,163,189,.22)" stroke-width="${sw}"/>`;
+    segments.forEach(s => {
+      const len = Math.max(0, s.ratio) * c;
+      if (len <= .5) return;
+      html += `<circle cx="100" cy="100" r="${r}" fill="none" stroke="${s.color}" stroke-width="${sw}" stroke-dasharray="${len} ${c - len}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`;
+      const a = ((off + len / 2) / c) * 2 * Math.PI - Math.PI / 2;
+      const pct = Math.round(s.ratio * 100);
+      if (pct >= 6) html += `<text x="${100 + Math.cos(a) * r}" y="${100 + Math.sin(a) * r}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="900" fill="#061426" stroke="#fff" stroke-width=".7" paint-order="stroke">${pct}%</text>`;
+      off += len;
+    });
+    return html;
+  }
+
+  function updateMacroVisuals(totals) {
+    const g = state.goals, isK = state.donutUnit === 'kcal';
+    const pV = isK ? totals.protein * 4 : totals.protein;
+    const fV = isK ? totals.fat * 9 : totals.fat;
+    const cV = isK ? totals.carbs * 4 : totals.carbs;
+    const goalTotal = Math.max(1, isK ? g.kcal : (g.protein * 4 + g.fat * 9 + g.carbs * 4));
+    const eaten = pV + fV + cV, remain = goalTotal - eaten, over = remain < -1;
+
+    const segs = !over
+      ? [
+          { ratio: pV / goalTotal, color: '#ef4444' },
+          { ratio: fV / goalTotal, color: '#facc15' },
+          { ratio: cV / goalTotal, color: '#22c55e' },
+          { ratio: remain / goalTotal, color: '#8fa3bd' }
+        ]
+      : [
+          { ratio: pV / Math.max(1, eaten), color: '#ef4444' },
+          { ratio: fV / Math.max(1, eaten), color: '#facc15' },
+          { ratio: cV / Math.max(1, eaten), color: '#22c55e' }
+        ];
+
+    $('donutSvg').innerHTML = buildDonutSvg(segs);
+    $('donutWrap').classList.toggle('over', over);
+    $('donutOverBadge').classList.toggle('hidden', !over);
+    $('donutCenterLabel').textContent = over ? 'Перебор' : 'Осталось';
+    $('donutCenterValue').textContent = over ? '+' + Math.round(Math.abs(remain)) : Math.round(remain);
+    $('donutCenterUnit').textContent = isK ? 'ккал' : 'г';
+
+    [
+      ['barProtein', 'barProteinText', totals.protein, g.protein],
+      ['barFat', 'barFatText', totals.fat, g.fat],
+      ['barCarbs', 'barCarbsText', totals.carbs, g.carbs]
+    ].forEach(([el, txt, val, goal]) => {
+      const ratio = val / Math.max(1, goal);
+      $(el).style.height = Math.round(Math.min(1.25, ratio) * 100) + '%';
+      $(el).classList.toggle('over', ratio > 1.001);
+      const diff = goal - val;
+      $(txt).innerHTML = `<b>${r1(val)}</b> / ${r1(goal)} г<br>` +
+        (diff >= 0 ? `<span style="color:#93b0d1;">надо ещё ${r1(diff)} г</span>` : `<span style="color:#fda4af;font-weight:700;">+${r1(Math.abs(diff))} г перебор</span>`);
+    });
+
+    const bw = getCurrentWeight();
+    const remainK = Math.round(g.kcal - totals.kcal);
+    $('infoGoalKcal').textContent = Math.round(g.kcal) + ' ккал';
+    $('infoEatenKcal').textContent = Math.round(totals.kcal) + ' ккал';
+    $('infoRemainKcal').textContent = remainK >= 0 ? remainK + ' ккал' : 'Перебор +' + Math.abs(remainK);
+    $('infoRemainKcal').style.color = remainK >= 0 ? '#15803d' : '#be123c';
+    $('infoProteinPerKg').textContent = bw > 0 ? r1(totals.protein / bw) + ' г/кг' : '—';
+    $('infoBreakdownList').innerHTML = `
+      <div class="info-row"><span>Белки</span><b>${r1(totals.protein)} / ${g.protein} г</b></div>
+      <div class="info-row"><span>Жиры</span><b>${r1(totals.fat)} / ${g.fat} г</b></div>
+      <div class="info-row"><span>Углеводы</span><b>${r1(totals.carbs)} / ${g.carbs} г</b></div>
+      <div class="info-row"><span>Приёмов пищи</span><b>${getDay().meals.length}</b></div>`;
+    $('mealTotalBadge').textContent = Math.round(totals.kcal) + ' ккал';
+    $('homeDateBadge').textContent = fmtDateShort(currentDate);
+    $('toggleUnitBtn').textContent = isK ? 'Показать в: Ккал' : 'Показать в: Граммы';
+
+    $('homeAdviceBox').textContent = remainK < -100
+      ? 'Перебор по калориям. Не голодай завтра — просто вернись к норме и попей воды.'
+      : totals.protein < g.protein * .5
+        ? 'Белка пока меньше половины нормы. Добавь курицу, рыбу, яйца или творог.'
+        : `Режим цели: ${modeLabel(g.mode)}. Всё идёт по плану.`;
+  }
+
+  const CATEGORIES = ['Завтрак', 'Обед', 'Ужин', 'Перекус', 'Напитки'];
+  function renderMeals() {
+    const meals = getDay().meals;
+    $('mealCategoriesGrid').innerHTML = CATEGORIES.map(cat => {
+      const list = meals.filter(m => (m.category || 'Перекус') === cat);
+      const kcal = list.reduce((s, m) => s + (+m.kcal || 0), 0);
+      return `<div class="meal-col">
+        <div class="meal-col-head"><span>${cat}</span><span style="font-size:12px;color:#0369a1;">${Math.round(kcal)} ккал</span></div>
+        <div style="flex:1;">
+          ${list.length ? list.map(m => `
+            <div class="meal-item">
+              <div>
+                <div style="font-weight:800;color:#0f172a;">${esc(m.name)} ${m.grams ? `(${m.grams}г)` : ''}</div>
+                <div style="font-size:11px;color:#64748b;">${Math.round(m.kcal)} ккал · Б${r1(m.protein)} Ж${r1(m.fat)} У${r1(m.carbs)}</div>
+              </div>
+              <button class="del-meal-btn" data-id="${m.id}">✕</button>
+            </div>`).join('') : `<div style="font-size:12px;color:#94a3b8;margin-top:10px;">Пока пусто</div>`}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  const LOCAL_FOODS = [
+    { k: ['хот-дог', 'хотдог'], n: 'Хот-дог', kcal: 300, p: 10, f: 17, c: 26 },
+    { k: ['бутерброд', 'сэндвич', 'панини'], n: 'Горячий бутерброд', kcal: 260, p: 11, f: 14, c: 23 },
+    { k: ['гречка', 'греча'], n: 'Гречка готовая', kcal: 110, p: 4, f: 2, c: 21 },
+    { k: ['рис'], n: 'Рис готовый', kcal: 130, p: 2.7, f: .5, c: 28 },
+    { k: ['овсянка', 'каша'], n: 'Овсяная каша', kcal: 95, p: 3.3, f: 1.7, c: 16 },
+    { k: ['курица', 'грудка'], n: 'Куриная грудка', kcal: 165, p: 31, f: 3.6, c: 0 },
+    { k: ['яйцо', 'яйца'], n: 'Яйцо куриное', kcal: 155, p: 13, f: 11, c: 1.1 },
+    { k: ['творог'], n: 'Творог 5%', kcal: 121, p: 17, f: 5, c: 3 },
+    { k: ['говядина'], n: 'Говядина', kcal: 200, p: 26, f: 10, c: 0 },
+    { k: ['рыба', 'треска', 'лосось'], n: 'Рыба', kcal: 150, p: 20, f: 7, c: 0 },
+    { k: ['банан'], n: 'Банан', kcal: 89, p: 1.1, f: .3, c: 23 },
+    { k: ['яблоко'], n: 'Яблоко', kcal: 52, p: .3, f: .2, c: 14 },
+    { k: ['салат', 'овощи'], n: 'Овощной салат', kcal: 45, p: 1.5, f: 2.5, c: 4 }
+  ];
+
+  function estimateLocal(text, gramsOverride) {
+    const q = text.toLowerCase().trim();
+    let grams = gramsOverride > 0 ? gramsOverride : 100;
+    const gm = q.match(/(\d+(?:[.,]\d+)?)\s*(г|гр|грамм)/);
+    if (!gramsOverride && gm) grams = parseFloat(gm[1].replace(',', '.')) || 100;
+    const found = LOCAL_FOODS.find(f => f.k.some(k => q.includes(k)));
+    if (found) {
+      const k = grams / 100;
+      return { name: found.n, grams: Math.round(grams), kcal: Math.round(found.kcal * k), protein: r1(found.p * k), fat: r1(found.f * k), carbs: r1(found.c * k) };
+    }
+    const isDrink = /чай|кофе|вода|сок|кола/.test(q);
+    const isSweet = /торт|печенье|шоколад|конфета|сахар/.test(q);
+    const kcal100 = isDrink ? 25 : isSweet ? 380 : 180;
+    const p100 = isDrink ? .2 : isSweet ? 5 : 10;
+    const f100 = isDrink ? .1 : isSweet ? 16 : 8;
+    const c100 = isDrink ? 5 : isSweet ? 50 : 18;
+    const k = grams / 100;
+    return { name: text.replace(/\d+\s*(г|гр|грамм)/i, '').trim() || 'Блюдо', grams: Math.round(grams), kcal: Math.round(kcal100 * k), protein: r1(p100 * k), fat: r1(f100 * k), carbs: r1(c100 * k) };
+  }
+
+  function compressImage(file, maxSize = 900, q = 0.85) {
+    return new Promise((res, rej) => {
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > h && w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
+        else if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        res(c.toDataURL('image/png', q));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Фото не открылось')); };
+      img.src = url;
+    });
+  }
+
+  // AI requests go through a server-side Vercel function. The OpenAI secret is never stored in the browser.
+  async function callMassadelkinAI(payload) {
+    const { data, error } = await massadelkinSupabaseClient.auth.getSession();
+    if (error) throw error;
+    const token = data?.session?.access_token;
+    if (!token) throw new Error('Войди в аккаунт, чтобы пользоваться ИИ-функциями.');
+    const response = await fetch('/api/ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || `Ошибка ИИ-сервиса (${response.status})`);
+    return result;
+  }
+
+  // AI identifies visible foods; nutrient values are always retrieved from food records.
+  async function recognizeFoodsWithAI(imageUrl) {
+    const d = await callMassadelkinAI({ model:'gpt-4o-mini', messages:[{role:'user',content:[
+      {type:'text',text:'Определи видимые продукты и блюда на фото. Верни только JSON вида {"items":[{"name":"название продукта","estimated_grams":150,"preparation":"готовый/сырой/неизвестно"}]}. Не рассчитывай калории и БЖУ. Если массу нельзя надёжно оценить, укажи null. Не добавляй ингредиенты, которые не видны.'},
+      {type:'image_url',image_url:{url:imageUrl}}
+    ]}], response_format:{type:'json_object'}, max_tokens:450 });
+    const parsed = JSON.parse(d.choices?.[0]?.message?.content || '{}');
+    return Array.isArray(parsed.items) ? parsed.items.slice(0,8) : [];
+  }
+
+  async function readNutritionLabelWithAI(imageUrl) {
+    const d = await callMassadelkinAI({model:'gpt-4o-mini',messages:[{role:'user',content:[
+      {type:'text',text:'Прочитай таблицу пищевой ценности на упаковке. Верни JSON {"name":"название если видно","basis":"per_100g или per_serving","serving_grams":число или null,"kcal":число или null,"protein":число или null,"fat":число или null,"carbs":число или null}. Используй только чётко видимые значения. Не угадывай отсутствующие цифры; если неразборчиво, null. Если значения указаны на порцию, сохрани basis=per_serving и serving_grams.'},
+      {type:'image_url',image_url:{url:imageUrl}}
+    ]}],response_format:{type:'json_object'},max_tokens:300});
+    return JSON.parse(d.choices?.[0]?.message?.content || '{}');
+  }
+
+  function normalizeFoodRecord(product, source = 'database') {
+    const n = product.nutriments || {};
+    const kcal = Number(n['energy-kcal_100g'] ?? n['energy-kcal_value'] ?? (n['energy_100g'] ? n['energy_100g'] / 4.184 : NaN));
+    const protein = Number(n.proteins_100g), fat = Number(n.fat_100g), carbs = Number(n.carbohydrates_100g);
+    if (![kcal, protein, fat, carbs].every(Number.isFinite) || kcal < 0 || protein < 0 || fat < 0 || carbs < 0) return null;
+    return { name: product.product_name || product.product_name_ru || product.generic_name || 'Продукт', brand: product.brands || '', kcal: r2(kcal), protein: r2(protein), fat: r2(fat), carbs: r2(carbs), source, barcode: product.code || '' };
+  }
+
+  async function searchFoodDatabase(query) {
+    const q = String(query || '').trim();
+    if (q.length < 2) throw new Error('Введи название продукта');
+    const local = (state.customFoods || []).filter(f => `${f.name} ${f.brand || ''}`.toLowerCase().includes(q.toLowerCase()));
+    const curated = LOCAL_FOODS.filter(f => f.k.some(k => q.toLowerCase().includes(k) || k.includes(q.toLowerCase()))).map(f => ({ name:f.n, brand:'', kcal:f.kcal, protein:f.p, fat:f.f, carbs:f.c, source:'curated' }));
+    let remote = [];
+    try {
+      const url = 'https://world.openfoodfacts.org/cgi/search.pl?search_terms=' + encodeURIComponent(q) + '&search_simple=1&action=process&json=1&page_size=10&fields=product_name,product_name_ru,generic_name,brands,code,nutriments';
+      const response = await fetch(url, { headers: { 'Accept':'application/json' } });
+      if (response.ok) {
+        const data = await response.json();
+        remote = (data.products || []).map(p => normalizeFoodRecord(p, 'openfoodfacts')).filter(Boolean);
+      }
+    } catch (e) { console.warn('Open Food Facts unavailable:', e); }
+    const all = [...local.map(f => ({...f, source:'custom'})), ...curated, ...remote];
+    const unique = new Map();
+    all.forEach(f => { const k = `${f.name}|${f.brand}|${f.kcal}|${f.protein}|${f.fat}|${f.carbs}`.toLowerCase(); if (!unique.has(k)) unique.set(k, f); });
+    return [...unique.values()].slice(0, 12);
+  }
+
+  function calculateFoodMacros(food, grams) {
+    const factor = Number(grams) / 100;
+    return { name: food.name + (food.brand ? ' · ' + food.brand : ''), grams: Math.round(grams), kcal: Math.round(food.kcal * factor), protein: r1(food.protein * factor), fat: r1(food.fat * factor), carbs: r1(food.carbs * factor), source: food.source || 'database' };
+  }
+
+  function renderFoodChoices(items, suggestedGrams = 100) {
+    const host = $('foodSearchResults');
+    if (!items.length) { host.innerHTML = '<div class="guide-box">Не нашёл надёжную запись. Можно добавить продукт вручную по этикетке ниже.</div>'; return; }
+    host.innerHTML = items.map((f, i) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:rgba(8,28,51,.7);"><div style="min-width:0;flex:1;"><b>${esc(f.name)}</b><div style="font-size:11px;color:var(--muted);margin-top:3px;">${esc(f.brand || (f.source === 'openfoodfacts' ? 'Open Food Facts' : f.source === 'custom' ? 'Твоя база' : 'Справочные данные'))} · на 100 г: ${Math.round(f.kcal)} ккал · Б ${r1(f.protein)} / Ж ${r1(f.fat)} / У ${r1(f.carbs)}</div></div><button class="btn-primary" data-food-choice="${i}" style="white-space:nowrap;">Выбрать</button></div>`).join('');
+    host._foods = items; host._suggestedGrams = suggestedGrams;
+  }
+
+  async function addMealToDay(item) {
+    getDay().meals.push({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      category: $('mealCategorySelect').value,
+      name: item.name || 'Блюдо',
+      grams: Math.round(num(item.grams) || 0),
+      kcal: Math.round(num(item.kcal)),
+      protein: r1(num(item.protein)),
+      fat: r1(num(item.fat)),
+      carbs: r1(num(item.carbs)),
+      source: item.source || 'legacy'
+    });
+    refreshAll();
+    try { await save(); }
+    catch (e) { setCloudSaveStatus('Не сохранено', 'error'); alert('Запись еды добавлена локально, но не сохранилась в аккаунт: ' + (e?.message || e)); }
+  }
+
+  async function saveWeight(date, val) {
+    const w = parseFloat(String(val).replace(',', '.'));
+    if (!isFinite(w) || w < 30 || w > 300) return alert('Введи вес 30–300 кг');
+    getDay(date).weight = Math.round(w * 10) / 10;
+    state.profile.weight = Math.round(w * 10) / 10;
+    try {
+      await save();
+      refreshAll();
+      renderStats();
+      renderGoalsTab();
+      $('statWeightStatus').textContent = cloudUser ? `Облако: сохранено · ${getDay(date).weight} кг на ${fmtDateShort(date)}` : `Локально сохранено: ${getDay(date).weight} кг на ${fmtDateShort(date)}`;
+    } catch (e) {
+      $('statWeightStatus').textContent = 'Ошибка облачного сохранения. Проверь интернет и повтори.';
+      alert('Вес записан локально, но не удалось сохранить его в аккаунт: ' + (e?.message || e));
+    }
+  }
+
+  function renderStats() {
+    const metric = $('statMetricSelect').value;
+    const daysCount = +$('statPeriodSelect').value;
+    const labels = [], data = [];
+
+    if (metric === 'weight') {
+      const set = new Set();
+      for (let i = daysCount - 1; i >= 0; i--) set.add(dateOffset(-i));
+      Object.keys(state.days).forEach(d => { if (state.days[d]?.weight != null) set.add(d); });
+      [...set].sort().forEach(dt => {
+        labels.push(fmtDateShort(dt));
+        const w = state.days[dt]?.weight;
+        data.push(w != null ? +w : null);
+      });
+    } else {
+      for (let i = daysCount - 1; i >= 0; i--) {
+        const dt = dateOffset(-i);
+        labels.push(fmtDateShort(dt));
+        const day = state.days[dt];
+        if (!day) data.push(null);
+        else {
+          const t = day.meals.reduce((a, m) => {
+            a.kcal += +m.kcal || 0; a.protein += +m.protein || 0; a.fat += +m.fat || 0; a.carbs += +m.carbs || 0;
+            return a;
+          }, { kcal: 0, protein: 0, fat: 0, carbs: 0 });
+          data.push(Math.round(t[metric] || 0));
+        }
+      }
+    }
+
+    drawChart(labels, data, metric);
+
+    const entries = Object.keys(state.days).filter(d => state.days[d]?.weight != null).sort().reverse();
+    $('weightLogList').innerHTML = entries.length
+      ? entries.map(d => `<div class="weight-log-item">
+          <span><b>${fmtDateShort(d)}</b> <span style="color:var(--muted);font-size:11px;">(${d})</span></span>
+          <span style="color:#7dd3fc;font-weight:700;">${state.days[d].weight} кг</span>
+          <button class="btn-danger del-weight-btn" data-date="${d}" style="padding:3px 8px;font-size:11px;">✕</button>
+        </div>`).join('')
+      : `<div style="font-size:13px;color:var(--muted);">Записей пока нет.</div>`;
+
+    const w = getCurrentWeight();
+    const bmi = calcBMI(w, state.profile.height);
+    $('bmiValueText').textContent = bmi || '—';
+    $('bmiCategoryText').textContent = bmiCat(bmi);
+    $('bmiMarker').style.left = Math.max(2, Math.min(98, ((bmi - 16) / 24) * 100)) + '%';
+
+    const p = state.profile;
+    const bmr = (w && p.height && p.age && p.gender) ? Math.round(calcBMR(w, p.height, p.age, p.gender)) : null;
+    const tdee = calcTDEE();
+    const recDays = Object.keys(state.days).filter(d => state.days[d].meals?.length || state.days[d].weight).length;
+    const arr = entries.slice(0, 7).map(d => state.days[d].weight).reverse();
+    const trend = arr.length >= 2 ? r2(arr[arr.length - 1] - arr[0]) : 0;
+
+    $('factsGrid').innerHTML = `
+      <div class="fact-box"><div class="fact-label">Текущий вес</div><div class="fact-val">${w == null ? '—' : w + ' кг'}</div></div>
+      <div class="fact-box"><div class="fact-label">Цель</div><div class="fact-val" style="color:#0369a1;">${state.goals.targetWeight ?? 'не задана'}${state.goals.targetWeight == null ? '' : ' кг'}</div></div>
+      <div class="fact-box"><div class="fact-label">ИМТ</div><div class="fact-val" style="color:#15803d;">${bmi}</div></div>
+      <div class="fact-box"><div class="fact-label">Тренд 7д</div><div class="fact-val">${trend > 0 ? '+' : ''}${trend} кг</div></div>
+      <div class="fact-box"><div class="fact-label">Базовый обмен</div><div class="fact-val">${bmr == null ? 'Заполни профиль' : bmr + ' ккал'}</div></div>
+      <div class="fact-box"><div class="fact-label">Расход</div><div class="fact-val">${tdee == null ? 'Заполни профиль' : tdee + ' ккал'}</div></div>
+      <div class="fact-box"><div class="fact-label">Белок / кг</div><div class="fact-val">${w ? r1(state.goals.protein / w) : 0} г/кг</div></div>
+      <div class="fact-box"><div class="fact-label">Дней в дневнике</div><div class="fact-val">${recDays}</div></div>`;
+
+    $('factsList').innerHTML = [
+      `Твой ИМТ ${bmi} — «${bmiCat(bmi)}». Белок 1.6–2.2 г/кг сохраняет мышцы.`,
+      `Безопасный темп снижения — 0.4–0.8 кг в неделю.`,
+      `Для чистого набора мышц — +0.15–0.35 кг в неделю.`,
+      `Расход с активностью ~${tdee} ккал/сут.`,
+      `Вода 30–35 мл/кг (~${r1(w * 0.032)} л) снижает задержку жидкости.`,
+      `Сон 7–8 часов ускоряет восстановление.`
+    ].map(f => `<li>${f}</li>`).join('');
+  }
+
+  function drawChart(labels, data, metric) {
+    const svg = $('statsSvg'), box = svg.parentElement, tip = $('chartTooltip');
+    const W = Math.max(300, box.clientWidth - 16), H = Math.max(220, box.clientHeight - 16);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+    const padL = 54, padR = 22, padT = 22, padB = 38, pw = W - padL - padR, ph = H - padT - padB;
+    const valid = data.filter(v => v !== null && isFinite(v));
+    if (!valid.length) {
+      svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#93b0d1" font-size="15">Нет данных — добавь вес в дневник</text>`;
+      return;
+    }
+
+    let minV = Math.min(...valid), maxV = Math.max(...valid);
+    if (metric === 'weight' && state.goals.targetWeight) {
+      minV = Math.min(minV, +state.goals.targetWeight);
+      maxV = Math.max(maxV, +state.goals.targetWeight);
+    }
+    if (minV === maxV) { minV -= 1; maxV += 1; }
+    else { const p = (maxV - minV) * .15; minV -= p; maxV += p; }
+
+    const xFor = (i) => padL + (labels.length === 1 ? pw / 2 : (i / (labels.length - 1)) * pw);
+    const yFor = (v) => padT + ph - ((v - minV) / (maxV - minV)) * ph;
+
+    let html = '';
+    for (let s = 0; s <= 4; s++) {
+      const val = minV + (maxV - minV) * s / 4, y = yFor(val);
+      html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,180,220,.18)"/>`;
+      html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#93b0d1" font-size="12">${r1(val)}</text>`;
+    }
+    if (metric === 'weight' && state.goals.targetWeight) {
+      const ty = yFor(+state.goals.targetWeight);
+      html += `<line x1="${padL}" y1="${ty}" x2="${W - padR}" y2="${ty}" stroke="#34d399" stroke-width="1.8" stroke-dasharray="7 6"/>`;
+    }
+    const step = Math.max(1, Math.ceil(labels.length / 8));
+    labels.forEach((lb, i) => {
+      if (i % step === 0 || i === labels.length - 1) {
+        html += `<text x="${xFor(i)}" y="${H - 10}" text-anchor="middle" fill="#93b0d1" font-size="12">${lb}</text>`;
+      }
+    });
+
+    const pts = [];
+    data.forEach((v, i) => { if (v !== null && isFinite(v)) pts.push({ x: xFor(i), y: yFor(v), v, lb: labels[i] }); });
+
+    if (pts.length >= 2) {
+      const line = pts.map((p, i) => `${i ? 'L' : 'M'} ${p.x} ${p.y}`).join(' ');
+      html += `<path d="${line} L ${pts[pts.length-1].x} ${padT+ph} L ${pts[0].x} ${padT+ph} Z" fill="rgba(56,189,248,.16)"/>`;
+      html += `<path d="${line}" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linejoin="round"/>`;
+    }
+    pts.forEach(p => {
+      html += `<circle class="chartPoint" data-x="${p.x}" data-y="${p.y}" data-val="${r1(p.v)}" data-label="${p.lb}" cx="${p.x}" cy="${p.y}" r="6" fill="#facc15" stroke="#07172e" stroke-width="2.5" style="cursor:pointer;"/>`;
+    });
+    svg.innerHTML = html;
+
+    svg.querySelectorAll('.chartPoint').forEach(el => {
+      const show = () => {
+        tip.textContent = `${el.dataset.label}: ${el.dataset.val}`;
+        tip.style.display = 'block';
+        let l = parseFloat(el.dataset.x) + 12, t = parseFloat(el.dataset.y) - 34;
+        if (l + 120 > W) l -= 130;
+        if (t < 4) t = 4;
+        tip.style.left = l + 'px'; tip.style.top = t + 'px';
+      };
+      el.addEventListener('mouseenter', show);
+      el.addEventListener('click', show);
+    });
+    svg.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  }
+
+  const LOCK_LABELS = { kcal: 'Ккал', days: 'Дней до цели', protein: 'Белки', fat: 'Жиры', carbs: 'Углеводы' };
+
+  function enforceGoalModeByWeight(showHint = true) {
+    const cur = getCurrentWeight();
+    const target = num($('goalTargetWeight').value);
+    if (!target) return;
+    const correct = target < cur - 0.05 ? 'lose' : target > cur + 0.05 ? 'gain' : 'maintain';
+    const curMode = $('planModeSelect').value;
+    if (correct !== curMode) {
+      $('planModeSelect').value = correct;
+      state.goals.mode = correct;
+      save();
+      if (showHint) {
+        $('goalValidationHint').textContent = correct === 'lose'
+          ? `Вес ${target} кг меньше текущего (${cur} кг) — режим «Похудение».`
+          : correct === 'gain'
+            ? `Вес ${target} кг больше текущего (${cur} кг) — режим «Набор массы».`
+            : `Вес равен текущему — режим «Поддержание».`;
+      }
+    }
+    const st = modeColor(correct), b = $('myGoalModeBadge');
+    b.textContent = modeLabel(correct);
+    b.style.background = st.bg; b.style.color = st.color;
+  }
+
+  function renderLockUI() {
+    const locked = state.lockedPlanField || null;
+    document.querySelectorAll('.lock-btn').forEach(btn => {
+      const on = locked === btn.dataset.lock;
+      btn.classList.toggle('is-locked', on);
+      btn.textContent = on ? '🔒' : '🔓';
+    });
+    const map = { kcal: 'planKcal', days: 'planDays', protein: 'planProtein', fat: 'planFat', carbs: 'planCarbs' };
+    Object.keys(map).forEach(k => $(map[k]).classList.toggle('locked-field', locked === k));
+
+    const bar = $('lockStatusBar'), txt = $('lockStatusText');
+    if (locked) {
+      bar.classList.remove('none');
+      const what = LOCK_LABELS[locked];
+      const rest = Object.keys(LOCK_LABELS).filter(k => k !== locked).map(k => LOCK_LABELS[k]).join(', ');
+      txt.textContent = `🔒 Зафиксировано: ${what} — ИИ подстроит: ${rest}`;
+      $('planAiCalcBtn').textContent = `🔒 Рассчитать по «${what}»`;
+    } else {
+      bar.classList.add('none');
+      txt.textContent = '🔓 Ничего не зафиксировано — ИИ рассчитает всё по цели';
+      $('planAiCalcBtn').textContent = 'Рассчитать с помощью ИИ';
+    }
+  }
+
+  function togglePlanLock(field) {
+    state.lockedPlanField = state.lockedPlanField === field ? null : field;
+    save();
+    renderLockUI();
+  }
+
+  function syncDaysFromKcal() {
+    if (state.lockedPlanField === 'days') return;
+    const tdee = calcTDEE(), cur = getCurrentWeight();
+    const target = num($('goalTargetWeight').value) || state.goals.targetWeight;
+    if (!tdee || !cur || !target) { $('planDays').value = ''; return; }
+    const kcal = num($('planKcal').value);
+    if (!kcal) return;
+    const weekly = ((kcal - tdee) * 7) / 7700;
+    const total = target - cur;
+    if (Math.abs(total) <= .05) { $('planDays').value = 0; return; }
+    if (Math.abs(weekly) < .002 || Math.sign(weekly) !== Math.sign(total)) { $('planDays').value = ''; return; }
+    if (document.activeElement !== $('planDays')) {
+      const days = Math.ceil(Math.abs(total) / Math.abs(weekly) * 7);
+      $('planDays').value = days;
+      state.planDays = days;
+    }
+  }
+
+  function applyDaysToKcal() {
+    if (state.lockedPlanField === 'kcal') return;
+    const tdee = calcTDEE(), cur = getCurrentWeight();
+    const target = num($('goalTargetWeight').value) || state.goals.targetWeight;
+    if (!tdee || !cur || !target) { $('planDays').value = ''; return; }
+    const days = Math.round(num($('planDays').value));
+    const total = target - cur;
+    if (!days || days < 1 || Math.abs(total) <= .05) return;
+    // Минимум 800 ккал (можно уйти ниже 1500, будет только предупреждение)
+    const newKcal = Math.max(800, Math.round(tdee + (total * 7700) / days));
+    $('planKcal').value = newKcal;
+
+    if (state.lockedPlanField !== 'carbs') {
+      const p = num($('planProtein').value) || Math.round(cur * 1.8);
+      const f = num($('planFat').value) || Math.round(cur * .85);
+      $('planCarbs').value = Math.round(Math.max(40, newKcal - p * 4 - f * 9) / 4);
+    }
+  }
+
+  function recalcPlanWeekly(updateDays = true) {
+    const tdee = calcTDEE(), kcal = num($('planKcal').value);
+    const cur = getCurrentWeight(), target = num($('goalTargetWeight').value) || state.goals.targetWeight;
+    if (!tdee || !cur || !target) { $('planWeeklyRate').textContent = 'Заполни профиль и цель'; $('planAdviceBox').textContent = 'Укажи возраст, пол, рост, текущий вес, активность и желаемый вес, чтобы рассчитать персональный план.'; $('planTargetInfo').textContent = 'Недостаточно данных для расчёта.'; return; }
+    const total = target - cur;
+    const dailyDelta = kcal - tdee;
+    const weekly = (dailyDelta * 7) / 7700;
+
+    if (kcal) {
+      $('planWeeklyRate').textContent = (weekly > 0.002 ? '+' : '') + r2(weekly) + ' кг';
+      $('planWeeklyRate').style.color = weekly < -.005 ? '#4ade80' : weekly > .005 ? '#fde047' : '#7dd3fc';
+    } else {
+      $('planWeeklyRate').textContent = '— кг';
+    }
+
+    if (updateDays) syncDaysFromKcal();
+
+    const days = Math.round(num($('planDays').value));
+    const finish = days > 0 ? addDaysStr(todayStr(), days) : '';
+    const bmi = calcBMI(cur, state.profile.height);
+    const lowKcalWarning = kcal && kcal < (state.profile.gender === 'female' ? 1200 : 1500);
+
+    $('planTargetInfo').innerHTML = `
+      <div>До цели: <b>${total > 0 ? '+' : ''}${r1(total)} кг</b></div>
+      <div style="font-size:12px;color:#7dd3fc;margin-top:2px;">${days > 0 ? `≈ ${days} дн. (${r1(days/7)} нед.) · до ${fmtDateShort(finish)}` : 'Укажи дни'}</div>
+      <div style="font-size:11px;color:var(--muted);">ИМТ: ${bmi} (${bmiCat(bmi)})</div>`;
+
+    const p = num($('planProtein').value), f = num($('planFat').value), c = num($('planCarbs').value);
+    const mk = Math.round(p * 4 + f * 9 + c * 4);
+    const warn = lowKcalWarning ? `<div class="warn-text">⚠️ Ниже 1500 ккал (1200 для женщин) — только под контролем врача/тренера.</div>` : '';
+    if (kcal) {
+      const diff = mk - kcal;
+      $('planAdviceBox').innerHTML = `
+        Суточная разница: <b>${dailyDelta > 0 ? '+' : ''}${Math.round(dailyDelta)} ккал/сут</b> · Темп: <b>${$('planWeeklyRate').textContent}</b>.
+        ${(p || f || c) ? `<br>Сумма БЖУ: <b>${mk} ккал</b> (Б ${p} · Ж ${f} · У ${c}) — ${Math.abs(diff) <= 50 ? 'совпадает' : (diff > 0 ? `+${diff} ккал` : `${diff} ккал`)}.` : ''}
+        ${warn}`;
+    }
+  }
+
+  function calculatePlanWithAI() {
+    enforceGoalModeByWeight(false);
+    const cur = getCurrentWeight();
+    const target = num($('goalTargetWeight').value) || state.goals.targetWeight;
+    const mode = $('planModeSelect').value;
+    const tdee = calcTDEE();
+    if (!cur || !target || !tdee) return alert('Сначала заполни профиль и укажи желаемый вес.');
+    const total = target - cur;
+    const locked = state.lockedPlanField || null;
+
+    // Разрешаем ниже 1500: базовый минимум 800, предупреждение покажем текстом
+    const hardMin = 800;
+    let baseKcal = mode === 'lose' ? Math.max(hardMin, Math.round(tdee - 400))
+      : mode === 'gain' ? Math.round(tdee + 250) : Math.round(tdee);
+    const defP = Math.round(cur * (mode === 'lose' ? 2 : 1.8));
+    const defF = Math.round(cur * .85);
+
+    let kcal, protein, fat, carbs, days = Math.round(num($('planDays').value)) || 60;
+
+    if (locked === 'days') {
+      days = Math.max(1, days);
+      kcal = Math.abs(total) > .05 ? Math.max(hardMin, Math.round(tdee + (total * 7700) / days)) : Math.round(tdee);
+      protein = defP; fat = defF;
+      if (protein * 4 + fat * 9 > kcal - 80) fat = Math.max(25, Math.round((kcal - protein * 4 - 80) / 9));
+      carbs = Math.max(30, Math.round((kcal - protein * 4 - fat * 9) / 4));
+    } else if (locked === 'kcal') {
+      kcal = Math.max(hardMin, Math.round(num($('planKcal').value) || baseKcal));
+      protein = defP; fat = defF;
+      if (protein * 4 + fat * 9 > kcal - 80) fat = Math.max(25, Math.round((kcal - protein * 4 - 80) / 9));
+      carbs = Math.max(30, Math.round((kcal - protein * 4 - fat * 9) / 4));
+    } else if (locked === 'protein') {
+      protein = Math.round(num($('planProtein').value) || defP);
+      kcal = baseKcal; fat = defF;
+      if (protein * 4 + fat * 9 > kcal - 80) fat = Math.max(25, Math.round((kcal - protein * 4 - 80) / 9));
+      carbs = Math.max(30, Math.round((kcal - protein * 4 - fat * 9) / 4));
+    } else if (locked === 'fat') {
+      fat = Math.round(num($('planFat').value) || defF);
+      kcal = baseKcal; protein = defP;
+      if (protein * 4 + fat * 9 > kcal - 80) protein = Math.max(60, Math.round((kcal - fat * 9 - 80) / 4));
+      carbs = Math.max(30, Math.round((kcal - protein * 4 - fat * 9) / 4));
+    } else if (locked === 'carbs') {
+      carbs = Math.round(num($('planCarbs').value) || Math.round(baseKcal / 4));
+      protein = defP; fat = defF;
+      kcal = Math.round(protein * 4 + fat * 9 + carbs * 4);
+    } else {
+      kcal = baseKcal; protein = defP; fat = defF;
+      carbs = Math.max(40, Math.round((kcal - protein * 4 - fat * 9) / 4));
+    }
+
+    $('planKcal').value = kcal;
+    $('planProtein').value = protein;
+    $('planFat').value = fat;
+    $('planCarbs').value = carbs;
+
+    if (locked !== 'days' && Math.abs(total) > .05) {
+      const w = ((kcal - tdee) * 7) / 7700;
+      if (Math.abs(w) > .002 && Math.sign(w) === Math.sign(total)) {
+        days = Math.ceil(Math.abs(total) / Math.abs(w) * 7);
+        $('planDays').value = days;
+      } else {
+        $('planDays').value = '';
+      }
+    }
+
+    recalcPlanWeekly(false);
+    $('planSaveHint').textContent = locked
+      ? `ИИ сохранил «${LOCK_LABELS[locked]}» и пересчитал остальное`
+      : 'План рассчитан — можно сохранить';
+  }
+
+  function renderGoalsTab() {
+    const cur = getCurrentWeight(), g = state.goals, p = state.profile;
+    $('goalCurrentWeightLabel').textContent = cur ?? '—';
+    $('goalHeightLabel').textContent = p.height ?? '—';
+    if (!$('goalTargetWeight').value && g.targetWeight != null) $('goalTargetWeight').value = g.targetWeight;
+    if (!$('planKcal').value) $('planKcal').value = g.kcal;
+    if (!$('planProtein').value) $('planProtein').value = g.protein;
+    if (!$('planFat').value) $('planFat').value = g.fat;
+    if (!$('planCarbs').value) $('planCarbs').value = g.carbs;
+    if (!$('planDays').value) $('planDays').value = state.planDays || 60;
+
+    enforceGoalModeByWeight(false);
+    renderTargetBMI();
+    renderLockUI();
+    recalcPlanWeekly(true);
+
+    $('currentPlanSummary').innerHTML = `Цель: <b>${g.targetWeight ?? 'не задана'}${g.targetWeight == null ? '' : ' кг'}</b> · Режим: <b>${modeLabel(g.mode)}</b><br>Ккал: <b>${g.kcal}</b> · Б: <b>${g.protein}</b> · Ж: <b>${g.fat}</b> · У: <b>${g.carbs}</b>`;
+  }
+
+  function getSuggestedWaterGoalMl() {
+    const age = Number(state.profile.age) || 0;
+    const gender = state.profile.gender;
+    // Broad everyday reminder values, not a medical prescription. User can edit the target.
+    if (age > 0 && age < 14) return 1500;
+    if (age >= 14 && age < 18) return gender === 'male' ? 2200 : 1800;
+    return gender === 'male' ? 2500 : 2000;
+  }
+
+  function renderWaterTracker() {
+    const day = getDay();
+    const goal = Math.max(250, Math.min(6000, Number(state.waterGoalMl) || getSuggestedWaterGoalMl()));
+    const consumed = Math.max(0, Number(day.waterMl) || 0);
+    $('waterGoalInput').value = goal;
+    $('waterProgressLabel').textContent = `${consumed} / ${goal} мл`;
+    $('waterProgressBar').style.width = Math.min(100, consumed / goal * 100) + '%';
+    $('waterStatusText').textContent = consumed >= goal
+      ? `Ориентир достигнут. Учтено ${consumed} мл воды сегодня.`
+      : `Осталось до ориентира: ${goal - consumed} мл. Это напоминание, а не обязательная норма.`;
+  }
+
+  function addWater(ml) {
+    const amount = Math.round(Number(ml));
+    if (!Number.isFinite(amount) || amount < 1 || amount > 2000) return alert('Укажи объём от 1 до 2000 мл.');
+    const day = getDay();
+    day.waterMl = Math.max(0, Number(day.waterMl) || 0) + amount;
+    save(); renderWaterTracker();
+  }
+
+  function renderTargetBMI() {
+    const target = num($('goalTargetWeight').value) || state.goals.targetWeight;
+    const height = Number(state.profile.height);
+    const el = $('targetBmiPreview');
+    if (!target || !height) { el.textContent = 'Укажи рост в профиле и желаемый вес — здесь появится ИМТ желаемого веса.'; return; }
+    const bmi = calcBMI(target, height);
+    const age = Number(state.profile.age) || 0;
+    el.innerHTML = `<b>ИМТ при желаемом весе: ${bmi}</b>${age && age < 18 ? '<div style="margin-top:4px;font-size:12px;">Для пользователей младше 18 лет число ИМТ само по себе не определяет норму: оценка зависит от возраста и пола.</div>' : `<div style="margin-top:4px;font-size:12px;">Расчёт: ${target} кг при росте ${height} см. Это ориентир, а не медицинская оценка.</div>`}`;
+  }
+
+  function refreshAll() {
+    renderProfileUI();
+    renderWaterTracker();
+    updateMacroVisuals(dayTotals());
+    renderMeals();
+    const d = getDay();
+    $('homeWeightInput').value = d.weight ?? '';
+    $('homeWeightHint').textContent = d.weight
+      ? `Сегодня записано: ${d.weight} кг (цель: ${state.goals.targetWeight ?? 'не задана'}${state.goals.targetWeight == null ? '' : ' кг'})`
+      : `Текущий ориентир: ${getCurrentWeight() ?? 'не указан'}${getCurrentWeight() == null ? '' : ' кг'} · цель: ${state.goals.targetWeight ?? 'не задана'}${state.goals.targetWeight == null ? '' : ' кг'}`;
+
+    if (!$('tab-stats').classList.contains('hidden')) renderStats();
+    if (!$('tab-goals').classList.contains('hidden')) renderGoalsTab();
+  }
+
+  function clearAuthForm() {
+    ['loginEmail', 'loginPassword', 'regEmail', 'regPassword', 'newPasswordInput'].forEach(id => {
+      const el = $(id); if (el) el.value = '';
+    });
+    document.querySelectorAll('.password-eye').forEach(button => {
+      const input = $(button.dataset.passwordTarget);
+      if (input) input.type = 'password';
+      button.setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-label', 'Показать пароль');
+      button.title = 'Показать пароль';
+      button.textContent = '◉';
+    });
+    $('authTabLogin').click();
+  }
+  const showAuthModal = () => {
+    $('appShell').classList.add('hidden');
+    $('authModal').classList.remove('hidden');
+  };
+  const hideAuthModal = () => {
+    $('authModal').classList.add('hidden');
+    $('appShell').classList.remove('hidden');
+  };
+
+  function initEvents() {
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        ['home', 'stats', 'goals'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== tab));
+        if (tab === 'stats') { renderStats(); requestAnimationFrame(renderStats); }
+        if (tab === 'goals') renderGoalsTab();
+      });
+    });
+
+    $('brandBtn').addEventListener('click', () => document.querySelector('.nav-btn[data-tab="home"]').click());
+    window.addEventListener('resize', () => { if (!$('tab-stats').classList.contains('hidden')) renderStats(); });
+
+    $('closeGuideBtn').addEventListener('click', () => $('guideModal').classList.add('hidden'));
+    $('guideModal').addEventListener('click', e => { if (e.target === $('guideModal')) $('guideModal').classList.add('hidden'); });
+
+    $('avatarBtn').addEventListener('click', () => { renderProfileUI(); $('profileModal').classList.remove('hidden'); });
+    $('closeModalBtn').addEventListener('click', () => $('profileModal').classList.add('hidden'));
+    $('profileModal').addEventListener('click', e => { if (e.target === $('profileModal')) $('profileModal').classList.add('hidden'); });
+
+    $('authTabReg').addEventListener('click', () => {
+      $('authTabReg').classList.add('active'); $('authTabLogin').classList.remove('active');
+      $('authPanelReg').classList.remove('hidden'); $('authPanelLogin').classList.add('hidden'); $('authPanelReset').classList.add('hidden');
+    });
+    $('authTabLogin').addEventListener('click', () => {
+      $('authTabLogin').classList.add('active'); $('authTabReg').classList.remove('active');
+      $('authPanelLogin').classList.remove('hidden'); $('authPanelReg').classList.add('hidden'); $('authPanelReset').classList.add('hidden');
+    });
+
+    document.querySelectorAll('.password-eye').forEach(button => {
+      button.addEventListener('click', () => {
+        const input = $(button.dataset.passwordTarget);
+        if (!input) return;
+        const showing = input.type === 'text';
+        input.type = showing ? 'password' : 'text';
+        button.setAttribute('aria-pressed', String(!showing));
+        button.setAttribute('aria-label', showing ? 'Показать пароль' : 'Скрыть пароль');
+        button.title = showing ? 'Показать пароль' : 'Скрыть пароль';
+        button.textContent = showing ? '◉' : '◎';
+      });
+    });
+
+    $('forgotPasswordBtn').addEventListener('click', async () => {
+      const email = $('loginEmail').value.trim();
+      if (!email) return alert('Сначала введи email от своего аккаунта.');
+      const button = $('forgotPasswordBtn');
+      button.disabled = true; button.textContent = 'Отправляем письмо...';
+      try {
+        const { error } = await massadelkinSupabaseClient.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + '/'
+        });
+        if (error) throw error;
+        alert('Если аккаунт с таким email существует, письмо для восстановления отправлено. Проверь входящие и папку «Спам».');
+      } catch (e) {
+        alert('Не удалось отправить письмо: ' + e.message);
+      } finally {
+        button.disabled = false; button.textContent = 'Забыли пароль?';
+      }
+    });
+
+    $('saveNewPasswordBtn').addEventListener('click', async () => {
+      const password = $('newPasswordInput').value;
+      if (password.length < 6) return alert('Пароль должен содержать не менее 6 символов.');
+      const button = $('saveNewPasswordBtn');
+      button.disabled = true; button.textContent = 'Сохраняем...';
+      try {
+        const { error } = await massadelkinSupabaseClient.auth.updateUser({ password });
+        if (error) throw error;
+        $('newPasswordInput').value = '';
+        alert('Пароль успешно изменён. Теперь войди с новым паролем.');
+        await massadelkinSupabaseClient.auth.signOut();
+        $('authPanelReset').classList.add('hidden');
+        $('authTabLogin').click();
+      } catch (e) {
+        alert('Не удалось изменить пароль: ' + e.message);
+      } finally {
+        button.disabled = false; button.textContent = 'Сохранить новый пароль';
+      }
+    });
+
+    $('regSubmitBtn').addEventListener('click', async () => {
+      const name = $('regName').value.trim() || 'Атлет';
+      const email = $('regEmail').value.trim();
+      const password = $('regPassword').value;
+      const hRaw = $('regHeight').value.trim();
+      const wRaw = $('regWeight').value.trim();
+      const tRaw = $('regTargetWeight').value.trim();
+      const h = hRaw ? num(hRaw) : null;
+      const w = wRaw ? num(wRaw) : null;
+      const t = tRaw ? num(tRaw) : null;
+      if (h !== null && (h < 100 || h > 250)) return alert('Рост должен быть от 100 до 250 см.');
+      if (w !== null && (w < 30 || w > 300)) return alert('Вес должен быть от 30 до 300 кг.');
+      if (t !== null && (t < 30 || t > 300)) return alert('Желаемый вес должен быть от 30 до 300 кг.');
+      if (!email || !password) return alert('Укажи email и пароль.');
+      if (password.length < 6) return alert('Пароль должен содержать не менее 6 символов.');
+      $('regSubmitBtn').disabled = true; $('regSubmitBtn').textContent = 'Создаём аккаунт...';
+      try {
+        const { data, error } = await massadelkinSupabaseClient.auth.signUp({ email, password, options: { data: { name } } });
+        if (error) throw error;
+        state.profile.name = name;
+        if (h !== null) state.profile.height = h;
+        if (w !== null) state.profile.weight = w;
+        if (t !== null) state.goals.targetWeight = t;
+        if (w !== null) getDay(currentDate).weight = w;
+        if (data.session && data.user) {
+          await loadStateFromCloud(data.user);
+          await saveStateToCloud(); hideAuthModal();
+        } else {
+          alert('Аккаунт создан. Проверь почту и подтверди email, затем войди через вкладку «Вход».');
+          $('authTabLogin').click(); $('loginEmail').value = email;
+        }
+      } catch (e) { alert('Не удалось зарегистрироваться: ' + e.message); }
+      finally { $('regSubmitBtn').disabled = false; $('regSubmitBtn').textContent = 'Создать аккаунт'; }
+    });
+
+    $('loginSubmitBtn').addEventListener('click', async () => {
+      const email = $('loginEmail').value.trim();
+      const password = $('loginPassword').value;
+      if (!email || !password) return alert('Укажи email и пароль.');
+      $('loginSubmitBtn').disabled = true; $('loginSubmitBtn').textContent = 'Входим...';
+      try {
+        const { data, error } = await massadelkinSupabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        if (!data?.user) throw new Error('Supabase не вернул пользователя после входа.');
+        // Не закрываем окно входа, пока данные аккаунта действительно не загружены.
+        // loadStateFromCloud объединяет параллельный вызов из события SIGNED_IN.
+        await loadStateFromCloud(data.user);
+        if (!cloudReady || cloudUser?.id !== data.user.id) {
+          throw new Error('Вход выполнен, но данные аккаунта не удалось загрузить. Повтори попытку.');
+        }
+        hideAuthModal();
+      } catch (e) { console.error('Ошибка входа/загрузки аккаунта:', e); alert('Не удалось завершить вход: ' + (e?.message || 'неизвестная ошибка')); }
+      finally { $('loginSubmitBtn').disabled = false; $('loginSubmitBtn').textContent = 'Войти'; }
+    });
+
+    $('googleAuthBtn').addEventListener('click', async () => {
+      const btn=$('googleAuthBtn'); btn.disabled=true; btn.textContent='Переходим к Google…';
+      try { const { error } = await massadelkinSupabaseClient.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } }); if (error) throw error; }
+      catch(error){ alert('Не удалось начать вход через Google: '+(error?.message||'неизвестная ошибка')+'\nПроверь, включён ли Google Provider в Supabase и указаны ли Client ID / Client Secret.'); btn.disabled=false; btn.innerHTML='<span aria-hidden="true" style="font-size:18px;font-weight:900;color:#4285F4">G</span> Продолжить с Google'; }
+    });
+    $('authGuestBtn').addEventListener('click', () => {
+      cloudUser = null; cloudReady = false;
+      state.user = { loggedIn: true, provider: 'guest', email: '', name: state.profile.name || 'Атлет' };
+      save(); hideAuthModal(); refreshAll();
+    });
+
+    $('authImportInput').addEventListener('change', async e => {
+      const f = e.target.files[0]; if (!f) return;
+      try {
+        const parsed = JSON.parse(await f.text());
+        state = deepMerge(JSON.parse(JSON.stringify(defaultState)), parsed);
+        state.user.loggedIn = true;
+        save(); hideAuthModal(); refreshAll(); renderGoalsTab(); renderStats();
+      } catch (err) { alert('Ошибка JSON: ' + err.message); }
+      e.target.value = '';
+    });
+
+
+    $('toggleUnitBtn').addEventListener('click', () => {
+      state.donutUnit = state.donutUnit === 'kcal' ? 'grams' : 'kcal';
+      save(); updateMacroVisuals(dayTotals());
+    });
+
+    $('homeWeightSave').addEventListener('click', () => saveWeight(currentDate, $('homeWeightInput').value));
+    $('statWeightDate').value = currentDate;
+    $('statWeightDate').addEventListener('change', () => {
+      const dt = $('statWeightDate').value, w = state.days[dt]?.weight;
+      $('statWeightInput').value = w != null ? w : '';
+      $('statWeightStatus').textContent = w != null ? `За ${fmtDateShort(dt)}: ${w} кг` : '';
+    });
+    $('statWeightToday').addEventListener('click', () => {
+      const td = todayStr(); $('statWeightDate').value = td; $('statWeightInput').value = state.days[td]?.weight ?? '';
+    });
+    $('statWeightSave').addEventListener('click', () => saveWeight($('statWeightDate').value || todayStr(), $('statWeightInput').value));
+    $('weightLogList').addEventListener('click', e => {
+      const b = e.target.closest('.del-weight-btn'); if (!b) return;
+      const d = b.dataset.date;
+      if (state.days[d]) state.days[d].weight = null;
+      save(); refreshAll(); renderStats(); renderGoalsTab();
+    });
+
+    $('aiTextCalcBtn').addEventListener('click', async () => {
+      const text = $('mealTextInput').value.trim();
+      const grams = num($('mealGramsInput').value) || 100;
+      if (!text) return alert('Напиши название продукта');
+      $('aiStatusText').textContent = 'Ищу продукт и пищевую ценность…';
+      $('foodSearchResults').innerHTML = '';
+      try {
+        const items = await searchFoodDatabase(text);
+        renderFoodChoices(items, grams);
+        $('aiStatusText').textContent = items.length ? `Найдено вариантов: ${items.length}. Выбери подходящий продукт.` : 'Совпадений нет. Добавь данные с упаковки.';
+      } catch (err) { $('aiStatusText').textContent = err.message; }
+    });
+
+    $('recognizedFoodItems').addEventListener('click', async e => {
+      const b = e.target.closest('[data-recognized-food]'); if (!b) return;
+      const item = $('recognizedFoodItems')._items?.[Number(b.dataset.recognizedFood)]; if (!item) return;
+      $('mealTextInput').value = item.name || '';
+      $('mealGramsInput').value = item.estimated_grams ? Math.round(item.estimated_grams) : '';
+      $('aiStatusText').textContent = 'Ищу пищевую ценность для «' + item.name + '»…';
+      try { const foods = await searchFoodDatabase(item.name || ''); renderFoodChoices(foods, num($('mealGramsInput').value) || 100); }
+      catch (err) { $('aiStatusText').textContent = err.message; }
+    });
+
+    $('foodSearchResults').addEventListener('click', async e => {
+      const b = e.target.closest('[data-food-choice]'); if (!b) return;
+      const food = $('foodSearchResults')._foods?.[Number(b.dataset.foodChoice)]; if (!food) return;
+      const grams = num($('mealGramsInput').value) || $('foodSearchResults')._suggestedGrams || 100;
+      const result = calculateFoodMacros(food, grams);
+      await addMealToDay(result);
+      $('aiStatusText').textContent = `Добавлено: ${result.name} · ${result.grams} г · ${result.kcal} ккал`;
+      $('mealTextInput').value = ''; $('mealGramsInput').value = ''; $('foodSearchResults').innerHTML = '';
+    });
+
+    $('mealPhotoInput').addEventListener('change', async e => {
+      const f = e.target.files[0]; if (!f) return;
+      $('aiStatusText').textContent = 'Распознаю продукты на фото…';
+      $('foodSearchResults').innerHTML = ''; $('recognizedFoodItems').innerHTML = '';
+      try {
+        const img = await compressImage(f, 1100, .82);
+        const items = await recognizeFoodsWithAI(img);
+        if (!items.length) throw new Error('Не удалось распознать продукты. Попробуй другое фото или введи название вручную.');
+        $('recognizedFoodItems').innerHTML = '<b style="font-size:12px;color:#bae6fd;">Распознано на фото — выбери продукт для поиска:</b>' + items.map((item, i) => `<button type="button" class="btn-soft" data-recognized-food="${i}" style="text-align:left;">${esc(item.name || 'Продукт')} ${item.estimated_grams ? '· примерно ' + Math.round(item.estimated_grams) + ' г' : '· масса не определена'}</button>`).join('');
+        $('recognizedFoodItems')._items = items;
+        $('aiStatusText').textContent = `Распознано объектов: ${items.length}. Масса по фото приблизительная — проверь её перед добавлением.`;
+        const first = items[0];
+        $('mealTextInput').value = first.name || '';
+        $('mealGramsInput').value = first.estimated_grams ? Math.round(first.estimated_grams) : '';
+        const foods = await searchFoodDatabase(first.name || '');
+        renderFoodChoices(foods, num($('mealGramsInput').value) || 100);
+      } catch (err) { $('aiStatusText').textContent = 'Фото: ' + err.message; }
+      e.target.value = '';
+    });
+
+    $('nutritionLabelPhotoInput').addEventListener('change', async e => {
+      const file = e.target.files?.[0]; if (!file) return;
+      $('aiStatusText').textContent = 'Читаю таблицу пищевой ценности…';
+      try {
+        const img = await compressImage(file, 1400, .9);
+        const label = await readNutritionLabelWithAI(img);
+        if (label.name && !$('customFoodName').value) $('customFoodName').value = label.name;
+        if (label.basis === 'per_100g') {
+          if (label.kcal != null) $('customFoodKcal').value = label.kcal;
+          if (label.protein != null) $('customFoodProtein').value = label.protein;
+          if (label.fat != null) $('customFoodFat').value = label.fat;
+          if (label.carbs != null) $('customFoodCarbs').value = label.carbs;
+          $('aiStatusText').textContent = 'Этикетка распознана. Проверь значения с упаковкой и нажми «Сохранить продукт». Ничего не добавлено автоматически.';
+        } else if (label.basis === 'per_serving' && label.serving_grams) {
+          const factor = 100 / Number(label.serving_grams);
+          if (label.kcal != null) $('customFoodKcal').value = r2(label.kcal * factor);
+          if (label.protein != null) $('customFoodProtein').value = r2(label.protein * factor);
+          if (label.fat != null) $('customFoodFat').value = r2(label.fat * factor);
+          if (label.carbs != null) $('customFoodCarbs').value = r2(label.carbs * factor);
+          $('aiStatusText').textContent = 'Этикетка указана на порцию: пересчитал на 100 г. Проверь значения и подтверди сохранение.';
+        } else {
+          $('aiStatusText').textContent = 'Не удалось надёжно прочитать все значения. Введи их вручную по упаковке.';
+        }
+      } catch (err) { $('aiStatusText').textContent = 'Этикетка: ' + err.message; }
+      e.target.value = '';
+    });
+
+    $('saveCustomFoodBtn').addEventListener('click', async () => {
+      const name = $('customFoodName').value.trim();
+      const kcal = num($('customFoodKcal').value), protein = num($('customFoodProtein').value), fat = num($('customFoodFat').value), carbs = num($('customFoodCarbs').value);
+      if (!name) return alert('Укажи название продукта');
+      if ([kcal, protein, fat, carbs].some(v => v < 0)) return alert('Значения не могут быть отрицательными');
+      if (![kcal, protein, fat, carbs].every(Number.isFinite)) return alert('Проверь значения КБЖУ');
+      if (kcal === 0 && protein === 0 && fat === 0 && carbs === 0) return alert('Заполни КБЖУ с упаковки');
+      state.customFoods = Array.isArray(state.customFoods) ? state.customFoods : [];
+      const food = { id: 'food_' + Date.now().toString(36), name, brand: '', kcal, protein, fat, carbs, source: 'custom' };
+      state.customFoods.push(food);
+      try { await save(); } catch (e) { state.customFoods.pop(); return alert('Не удалось сохранить продукт: ' + e.message); }
+      ['customFoodName','customFoodKcal','customFoodProtein','customFoodFat','customFoodCarbs'].forEach(id => $(id).value = '');
+      $('aiStatusText').textContent = `Продукт «${name}» сохранён в твоей базе. Теперь найди его по названию.`;
+      $('mealTextInput').value = name;
+      const results = await searchFoodDatabase(name); renderFoodChoices(results, num($('mealGramsInput').value) || 100);
+    });
+
+    $('mealCategoriesGrid').addEventListener('click', e => {
+      const b = e.target.closest('.del-meal-btn'); if (!b) return;
+      getDay().meals = getDay().meals.filter(m => m.id !== b.dataset.id);
+      save(); refreshAll();
+    });
+
+    $('goalTargetWeight').addEventListener('input', () => { enforceGoalModeByWeight(true); renderTargetBMI(); recalcPlanWeekly(true); });
+    $('planModeSelect').addEventListener('change', () => enforceGoalModeByWeight(true));
+    $('planKcal').addEventListener('input', () => recalcPlanWeekly(true));
+    $('planProtein').addEventListener('input', () => recalcPlanWeekly(false));
+    $('planFat').addEventListener('input', () => recalcPlanWeekly(false));
+    $('planCarbs').addEventListener('input', () => recalcPlanWeekly(false));
+    $('planDays').addEventListener('input', () => { applyDaysToKcal(); recalcPlanWeekly(false); });
+
+    document.querySelectorAll('.lock-btn').forEach(b => b.addEventListener('click', () => togglePlanLock(b.dataset.lock)));
+
+    $('saveMyGoalBtn').addEventListener('click', () => {
+      const t = num($('goalTargetWeight').value);
+      if (t < 30 || t > 300) return alert('Введи вес 30–300 кг');
+      state.goals.targetWeight = t;
+      enforceGoalModeByWeight(true);
+      state.goals.mode = $('planModeSelect').value;
+      save(); refreshAll(); renderGoalsTab(); renderStats();
+      $('goalValidationHint').textContent = `✅ Цель ${t} кг сохранена · ${modeLabel(state.goals.mode)}`;
+    });
+
+    $('planAiCalcBtn').addEventListener('click', calculatePlanWithAI);
+
+    $('planSaveBtn').addEventListener('click', () => {
+      const kcal = Math.round(num($('planKcal').value));
+      if (kcal < 800) return alert('Минимум 800 ккал');
+      enforceGoalModeByWeight(false);
+      state.goals.kcal = kcal;
+      state.goals.protein = Math.round(num($('planProtein').value));
+      state.goals.fat = Math.round(num($('planFat').value));
+      state.goals.carbs = Math.round(num($('planCarbs').value));
+      state.goals.mode = $('planModeSelect').value;
+      const t = num($('goalTargetWeight').value);
+      if (t >= 30) state.goals.targetWeight = t;
+      state.planDays = Math.round(num($('planDays').value)) || 0;
+      save(); refreshAll(); renderGoalsTab(); renderStats();
+      $('planSaveHint').textContent = '✅ План сохранён';
+    });
+
+    $('avatarFileInput').addEventListener('change', async e => {
+      const f = e.target.files[0]; if (!f) return;
+      state.profile.avatar = await compressImage(f, 256, .85);
+      save(); renderProfileUI();
+    });
+    $('googleLinkBtn').addEventListener('click', async () => { const { error } = await massadelkinSupabaseClient.auth.linkIdentity({ provider: 'google', options: { redirectTo: window.location.origin } }); if (error) alert('Не удалось привязать Google: ' + error.message); });
+    $('saveProfileBtn').addEventListener('click', async () => {
+      state.profile.name = $('profileNameInput').value.trim() || 'Атлет';
+      state.profile.bio = $('profileBioInput').value.trim();
+      state.profile.gender = $('profileGender').value;
+      const ageRaw = $('profileAge').value.trim();
+      const heightRaw = $('profileHeight').value.trim();
+      const age = ageRaw ? num(ageRaw) : null;
+      const height = heightRaw ? num(heightRaw) : null;
+      if (age !== null && (age < 10 || age > 110)) return alert('Проверь возраст: допустимо 10–110 лет.');
+      if (height !== null && (height < 100 || height > 250)) return alert('Проверь рост: допустимо 100–250 см.');
+      state.profile.age = age;
+      state.profile.height = height;
+      const wRaw = $('profileWeight').value.trim();
+      const w = wRaw ? num(wRaw) : null;
+      if (w !== null && (w < 30 || w > 300)) return alert('Проверь вес: допустимо 30–300 кг.');
+      if (w !== null) { state.profile.weight = w; getDay(currentDate).weight = w; }
+      else { state.profile.weight = null; }
+      state.profile.gender = $('profileGender').value || '';
+      state.profile.activity = $('profileActivity').value ? parseFloat($('profileActivity').value) : null;
+      try { await save(); } catch (e) { alert('Профиль сохранён локально, но не в облаке: ' + (e?.message || e)); return; }
+      refreshAll(); renderGoalsTab(); renderStats();
+      $('profileModal').classList.add('hidden');
+    });
+
+    $('exportBtn').addEventListener('click', () => {
+      const { apiKey, ...safe } = state;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(safe, null, 2)], { type: 'application/json' }));
+      a.download = `massadelkin-${todayStr()}.json`;
+      a.click();
+    });
+
+    $('importInput').addEventListener('change', async e => {
+      const f = e.target.files[0]; if (!f) return;
+      try {
+        const parsed = JSON.parse(await f.text());
+        state = deepMerge(JSON.parse(JSON.stringify(defaultState)), parsed);
+        save(); refreshAll(); renderGoalsTab(); renderStats();
+        $('profileModal').classList.add('hidden');
+      } catch (err) { alert('Ошибка: ' + err.message); }
+      e.target.value = '';
+    });
+
+    $('logoutBtn').addEventListener('click', async () => {
+      const button = $('logoutBtn');
+      button.disabled = true; button.textContent = 'Выходим…';
+      try {
+        // Сначала завершаем запись текущего состояния в облако.
+        if (cloudUser && cloudReady) await saveStateToCloud();
+        await cloudSaveQueue;
+        const oldUserId = cloudUser?.id;
+        const { error } = await massadelkinSupabaseClient.auth.signOut();
+        if (error) throw error;
+        cloudUser = null; cloudReady = false; authTransition = false;
+        if (oldUserId) {
+          try {
+            const pending = JSON.parse(localStorage.getItem(PENDING_SAVE_KEY) || 'null');
+            if (pending?.userId === oldUserId) localStorage.removeItem(PENDING_SAVE_KEY);
+          } catch (_) {}
+        }
+        // Убираем личные данные из видимого интерфейса и локального кеша.
+        state = JSON.parse(JSON.stringify(defaultState));
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+        $('profileModal').classList.add('hidden');
+        clearAuthForm();
+        showAuthModal();
+      } catch (e) {
+        alert('Ошибка выхода: ' + (e?.message || e));
+      } finally {
+        button.disabled = false; button.textContent = 'Выйти';
+      }
+    });
+
+    $('resetBtn').addEventListener('click', () => {
+      if (!confirm('Сбросить всё?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(defaultState));
+      refreshAll(); renderGoalsTab(); renderStats();
+      $('profileModal').classList.add('hidden');
+      showAuthModal();
+    });
+
+    $('waterGoalInput').addEventListener('change', () => {
+      const goal = Math.round(num($('waterGoalInput').value));
+      if (goal < 250 || goal > 6000) { alert('Цель воды должна быть от 250 до 6000 мл.'); renderWaterTracker(); return; }
+      state.waterGoalMl = goal; save(); renderWaterTracker();
+    });
+    document.querySelectorAll('.water-add-btn').forEach(btn => btn.addEventListener('click', () => addWater(btn.dataset.ml)));
+    $('waterAddCustomBtn').addEventListener('click', () => addWater($('waterAmountInput').value));
+
+    $('statMetricSelect').addEventListener('change', renderStats);
+    $('statPeriodSelect').addEventListener('change', renderStats);
+  }
+
+  initEvents();
+  if (Object.prototype.hasOwnProperty.call(state, 'apiKey')) { delete state.apiKey; save(); }
+  if (!state.waterGoalMl) state.waterGoalMl = getSuggestedWaterGoalMl();
+  refreshAll();
+  renderGoalsTab();
+  renderStats();
+  tryAutoLogo();
+  if (!state.user.loggedIn) showAuthModal();
+  initializeCloudAuth();
+</script>
+</body>
+</html>
